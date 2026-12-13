@@ -1,0 +1,437 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Huss City 67 — Studio HD</title><style>
+*{box-sizing:border-box}body{margin:0;background:#10171d;color:#eef4e9;font:15px system-ui}main{display:flex;gap:24px;justify-content:center;align-items:flex-start;padding:20px;flex-wrap:wrap}#stage{width:min(450px,95vw);aspect-ratio:9/16;position:relative;overflow:hidden;background:#a2c9f4;box-shadow:0 10px 60px #0008;container-type:inline-size;font-family:Arial, sans-serif;color:#17151a}canvas{width:100%;height:100%;position:absolute;inset:0}.hud{position:absolute;inset:0;pointer-events:none;font-weight:900}.live,.likes,.gift,.cta,.stat{position:absolute;border:0.65cqw solid #181421;border-radius:99px;box-shadow:0 .6cqw 0 #0005;text-align:center;line-height:1.15}.live{top:3%;left:10%;width:80%;background:#df283b;color:#fff;padding:1.1% 1%;font-size:3.3cqw;letter-spacing:.1cqw}.passport{position:absolute;top:8%;left:5%;width:90%;height:23%;background:#fffdf4;border:.7cqw solid #211929;border-radius:4cqw;box-shadow:0 1.2cqw 0 #0004;overflow:visible}.passhead{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(105deg,#6730b9,#9245d7);color:white;border-radius:3.25cqw 3.25cqw 0 0;padding:2.4% 3.4%;font-size:2.9cqw}.passhead strong{font-size:4.7cqw;color:#ffe36a;letter-spacing:.1cqw}.passbody{display:grid;grid-template-columns:22% 1fr;gap:3%;padding:3% 3.4%;height:55%}.portrait{border:.65cqw solid #222;border-radius:2.5cqw;background:linear-gradient(135deg,#d9e3dd,#b4b8aa);overflow:hidden;display:grid;place-items:center;aspect-ratio:1}.portrait span{font-size:11cqw;color:#7e8d81;line-height:1}.portrait img{width:100%;height:100%;object-fit:cover;display:none}.identity{min-width:0}.identity #who{font-size:5.1cqw;line-height:1.04;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:.5cqw 0 1.2cqw}.smalllabel{font-size:2.4cqw;color:#8b7960;letter-spacing:.05cqw;font-weight:800}.reason{font-size:3.6cqw;line-height:1.13;margin-top:.7cqw;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.job{position:absolute;bottom:5%;left:3.4%;right:3.4%}.job b{display:block;color:#7635c0;font-size:3.6cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:85%}.stamp{position:absolute;right:-1%;bottom:-9%;border:1.1cqw solid currentColor;border-radius:2cqw;color:#e82c35;font-size:8.4cqw;line-height:1;padding:1.4% 3%;background:#fffdf3e8;transform:rotate(-8deg);box-shadow:inset 0 0 0 .55cqw #fffdf3,inset 0 0 0 1.05cqw currentColor;z-index:5;display:none;font-weight:1000}.stamp.yes,.stamp.no{display:block;animation:stamp .32s cubic-bezier(.15,.8,.25,1.3)}.stamp.yes{color:#168b4e}.stamp.thinking{display:block;font-size:4.4cqw;color:#a86a1a;transform:rotate(-5deg)}@keyframes stamp{from{transform:rotate(-8deg) scale(1.7);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}.likes{top:32.4%;left:8%;width:84%;font-size:2.65cqw;background:#fa4681;color:white;padding:.7% 0;overflow:hidden}.likesfill{position:absolute;inset:0 auto 0 0;background:#ff8eb2;z-index:0;transition:width .5s}.likes span{position:relative}.lineup{position:absolute;top:36.2%;left:5%;width:36%;display:flex;flex-direction:column;align-items:flex-start;gap:1.2cqw}.qperson{max-width:100%;padding:.55cqw 1.5cqw .55cqw .55cqw;background:#fff;border:.55cqw solid #25212a;border-radius:99px;display:flex;align-items:center;gap:1.1cqw;font-size:2.45cqw;box-shadow:0 .6cqw .8cqw #0004;transform:translateX(var(--offset,0px))}.qperson img,.qperson i{width:4cqw;height:4cqw;border-radius:50%;object-fit:cover;background:#b8c2c1;font-style:normal;text-align:center;flex:none}.qperson b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qempty{background:#24212aa8;color:white;border-radius:99px;padding:1% 4%;font-size:2.5cqw}.guardname{position:absolute;top:36.3%;right:3.7%;width:42%;background:linear-gradient(120deg,#164ba4,#5830b1);border:.6cqw solid #171522;border-radius:1.5cqw;color:white;padding:1.3% 2%;box-shadow:0 .7cqw 0 #0005;font-size:3.8cqw;line-height:1.1;text-align:center}.guardname small{font-size:2.2cqw;color:#ffdd65;display:block}.reply{position:absolute;top:66%;left:5%;width:90%;font-size:5.1cqw;line-height:1.15;color:white;text-align:center;paint-order:stroke fill;-webkit-text-stroke:1.35cqw #19151b;text-shadow:0 .6cqw 0 #19151b;overflow-wrap:anywhere;max-height:13%;overflow:hidden}.reply.yes{color:#a1ff9d}.reply.no{color:#ff8585}.gift{top:78.5%;left:8%;width:84%;background:#e52b43;color:white;font-size:2.8cqw;padding:1.1% 2%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stats{position:absolute;left:5%;right:5%;top:83.2%;display:flex;justify-content:space-between;gap:4%}.stat{position:relative;width:49%;color:white;background:#16b66c;font-size:3.7cqw;padding:1.2% 1%}.stat+ .stat{background:#e83342}.cta{top:88%;left:7%;width:86%;background:#ffe04f;font-size:3.9cqw;padding:1.2% 0}.donors{position:absolute;right:4%;bottom:1.1%;width:42%;background:#241c39df;border:.4cqw solid #e8c05d;border-radius:2.3cqw;color:#fff;padding:1.5%;font-size:2.4cqw}.donors strong{display:block;color:#ffe07b;font-size:2.6cqw;margin-bottom:1cqw}.donors div{display:flex;justify-content:space-between;gap:1cqw;line-height:1.35}.donors div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.footbrand{position:absolute;left:5%;bottom:2%;color:white;font-size:2.8cqw;text-shadow:0 .4cqw .5cqw black}.footbrand small{display:block;font-size:2cqw;opacity:.9}.muted{color:#a7b9b7;font-size:13px}
+aside{width:min(420px,95vw);background:#19242c;padding:22px;border:1px solid #35454c;border-radius:12px}h2,h3{margin:0 0 12px}h3{margin-top:22px;font-size:15px;color:#b9cbbf}input,select,button{font:inherit;padding:10px;border:1px solid #43575b;border-radius:6px;color:white;background:#24363d}input:not([type=checkbox]),select{width:100%;margin:4px 0 8px}button{cursor:pointer;background:#355b47;font-weight:700;margin:3px 0}button:hover{background:#487858}.buttons{display:flex;gap:5px;flex-wrap:wrap}.muted{color:#a7b9b7;font-size:13px}#log{max-height:160px;overflow:auto;white-space:pre-wrap;font-size:12px;color:#a7b9b7}body.overlay main{padding:0;display:block}body.overlay aside{display:none}body.overlay #stage{width:min(100vw,56.25vh);height: min(100vh,177.777vw);margin:auto}body.overlay{background:#000}label{display:block;margin:8px 0}a{color:#b4e3a8}
+</style><style>
+/* V4 — fixed, collision-checked HUD rectangles, a separate administrator workspace */
+body{background:#0b111c;color:#edf2fc}main{gap:26px;padding:24px;align-items:flex-start}#stage{width:min(450px,95vw);border-radius:8px;box-shadow:0 12px 50px #0009;flex:none}body.overlay #stage{border-radius:0}#admin{width:min(530px,95vw);background:#121c2c;border:1px solid #293952;border-radius:16px;padding:20px;box-shadow:0 12px 35px #0004}#admin [hidden]{display:none!important}.adminhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.adminhead h2{font-size:23px;margin:4px 0 10px}.eyebrow{font-size:11px;color:#a6bafa;letter-spacing:1.6px;font-weight:800}.openoverlay{font-size:12px;font-weight:800;text-decoration:none;background:#304b9d;color:white;padding:10px;border-radius:8px;white-space:nowrap}.statusbar{display:grid;gap:5px;padding:12px;background:#0c1422;border:1px solid #293952;border-radius:9px;color:#b8c8dd;font-size:12px;overflow-wrap:anywhere}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.metrics div{background:#1b2940;border-radius:9px;padding:10px 6px;text-align:center}.metrics small{display:block;color:#a9bbd4;font-size:11px}.metrics b{display:block;font-size:20px;margin-top:3px;font-variant-numeric:tabular-nums}#tabs{display:flex;gap:3px;flex-wrap:wrap;border-bottom:1px solid #2d3e56;margin-bottom:12px}#tabs button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 10px;font-size:13px;color:#9daec8}#tabs button.active{border-color:#8ba4ff;color:#fff}#admin h3{margin:18px 0 9px;color:#d7e1f4;font-size:14px}#admin input,#admin select{background:#0d1625;border-color:#354761;color:#f4f7ff;accent-color:#88a1ff}#admin input[type=range]{padding:0}#admin button{background:#273c5c;border:1px solid #3b5174;font-size:13px;border-radius:8px}#admin button:hover{background:#354f75}#admin button.good{background:#185a43;border-color:#288363}#admin button.bad{background:#702e42;border-color:#9c4a60}#admin button:disabled{opacity:.42;cursor:not-allowed}#admin label{color:#cbd8ed;font-size:13px}.switch{display:flex;gap:8px;align-items:center}.currentcard{padding:12px;background:#1a2940;border:1px solid #314561;border-radius:10px;overflow-wrap:anywhere}.currentcard p{margin:7px 0;color:#aebfd8;font-size:13px}.currentcard span{font-size:12px;color:#f4ca78}.adminqueue{max-height:210px;overflow:auto;display:grid;gap:6px}.queueitem{display:flex;align-items:center;gap:8px;background:#1a2940;padding:8px;border-radius:7px}.queueitem>div{flex:1;min-width:0;overflow-wrap:anywhere}.queueitem small{display:block;color:#aebfd8}.queueitem button{padding:5px 8px}#admin footer{margin-top:20px;border-top:1px solid #293952;padding-top:12px;color:#8da2bd;font-size:11px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fieldgrid label{margin:0}#hudMsg{min-height:18px}#log{max-height:320px;background:#0d1625;padding:12px;border-radius:8px}.muted{color:#a6b9d6}
+/* Each block has a controlled width and height; content is constrained inside it. */
+.hud>[data-hud]{position:absolute!important;left:var(--x)!important;top:var(--y)!important;width:var(--w)!important;height:var(--h)!important;right:auto!important;bottom:auto!important;box-shadow:none;overflow:hidden;margin:0;max-height:none;min-height:0;box-sizing:border-box}.hud>[data-hud][hidden]{display:none!important}.hud>.live,.hud>.likes,.hud>.gift,.hud>.cta{display:flex;align-items:center;justify-content:center;padding:0 2%;line-height:1.05;white-space:nowrap;text-overflow:ellipsis}.hud>.live,.hud>.cta{font-size:3.25cqw}.hud>.likes,.hud>.gift{font-size:2.6cqw}.hud>.likes>span{overflow:hidden;text-overflow:ellipsis}.hud>.passport{display:grid;grid-template-rows:23% 49% 28%;grid-template-columns:minmax(0,1fr) minmax(0,0.9fr);border-radius:3cqw;background:#fffdf4}.passhead{grid-column:1/-1;min-width:0;border-radius:2.2cqw 2.2cqw 0 0;padding:0 3%;gap:2%;overflow:hidden;white-space:nowrap;font-size:2.7cqw}.passhead strong{font-size:4.15cqw;overflow:hidden;text-overflow:ellipsis}.passhead>span{overflow:hidden;text-overflow:ellipsis;flex:none}.passbody{grid-column:1/-1;height:auto;min-height:0;grid-template-columns:21% minmax(0,1fr);padding:1.4% 3%;gap:3%;overflow:hidden}.portrait{width:100%;height:100%;aspect-ratio:auto;min-height:0;align-self:stretch}.portrait img{min-height:0;min-width:0}.identity{min-height:0;overflow:hidden}.identity #who{font-size:4.6cqw;margin:0 0 .4cqw;line-height:1.05}.reason{font-size:3.1cqw;line-height:1.1;margin:.35cqw 0 0;-webkit-line-clamp:3}.smalllabel{font-size:2.25cqw;line-height:1.05}.job{position:static;align-self:center;grid-column:1;grid-row:3;min-width:0;padding:0 0 0 6%;overflow:hidden}.job b{font-size:3.1cqw;max-width:100%;line-height:1.1;margin-top:.35cqw}.stamp{position:static;grid-column:2;grid-row:3;align-self:center;justify-self:stretch;margin:0 5% 0 3%;border:.65cqw solid currentColor;border-radius:1.1cqw;box-shadow:none;transform:none!important;padding:.65cqw .6cqw;text-align:center;font-size:4.15cqw;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:none!important}.stamp.thinking{font-size:3.25cqw}.scoreHUD{position:absolute;right:3.5%;bottom:27%;font-size:1.9cqw;color:#78634d;background:#fffdf4;padding:.1cqw .4cqw;display:none} /* Score only in admin; no extra content over ticket */
+.hud>.lineup{display:flex;justify-content:center;align-items:flex-start;gap:0}.qempty{font-size:2.35cqw;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.hud>.guardname,.hud>.trophy{display:flex;align-items:center;gap:1.25cqw;padding:1.1cqw;color:#fff;border:.55cqw solid #171522;border-radius:1.5cqw;text-align:left;background:linear-gradient(120deg,#183d91,#4f3097)}.hud>.trophy{background:linear-gradient(135deg,#3b2a1c,#745525);border-color:#f0c46b}.roundpic{width:8cqw;height:8cqw;border: .45cqw solid #f6db83;border-radius:50%;background:#dfc68e;color:#2d2330;display:grid;place-items:center;overflow:hidden;flex:none;font-size:4.2cqw}.roundpic img{width:100%;height:100%;object-fit:cover}.guardtext{min-width:0;flex:1;overflow:hidden}.guardtext small,.guardtext b,.guardtext>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.12}.guardtext small{font-size:2.0cqw;color:#ffdd65}.guardtext b{font-size:3.0cqw}.guardtext>span{font-size:2.2cqw;color:#f8e6ab;font-variant-numeric:tabular-nums}.hud>.reply{display:flex;align-items:center;justify-content:center;font-size:4.2cqw;line-height:1.12;-webkit-text-stroke:.85cqw #19151b;padding:.5cqw;text-wrap:pretty;overflow-wrap:anywhere}.hud>.stats{display:flex;gap:2%;align-items:stretch}.hud>.stats .stat{width:49%;display:flex;align-items:center;justify-content:center;gap:.6cqw;font-size:3.15cqw;padding:0;white-space:nowrap;overflow:hidden}.hud>.donors{padding:1cqw;font-size:2.1cqw;line-height:1.0}.donors strong{font-size:2.3cqw;margin:0 0 .4cqw}.donors div{line-height:1.05}.hud.editing>[data-hud]:not([hidden]){pointer-events:auto;cursor:grab;outline:1px dashed #c9eeff;outline-offset:-1px;touch-action:none}.hud.editing>[data-hud].selected{outline:2px solid #ffe071;outline-offset:-2px;box-shadow:0 0 0 2px #121a31}.hud.editing>[data-hud].invalid{outline:3px solid #ff465e}body.overlay .hud{pointer-events:none!important}
+/* Keep the actual guard visible; the trophy is attached below the booth fascia. */
+.hud>.trophy .roundpic{width:7.1cqw;height:7.1cqw;font-size:3.7cqw}.hud>.trophy .guardtext small{font-size:1.9cqw}.hud>.trophy .guardtext b{font-size:2.8cqw}.hud>.reply{font-size:3.95cqw}.hud>.passport .portrait{align-self:start;aspect-ratio:1;max-height:100%}.hud>.passport .reason{overflow:hidden;-webkit-line-clamp:3}
+#tabs{flex-wrap:wrap}#tabs button{flex:1 1 21%;white-space:nowrap}#commandList .currentcard{margin:8px 0}#commandList input,#overlayUrl{font:12px monospace}#memoryList{max-height:300px;overflow:auto}#memoryList .queueitem small{white-space:normal;overflow-wrap:anywhere}
+
+
+/* V5.3 — surface verticale HD, sans redimensionnement CSS artificiel. */
+html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000}
+body.overlay main{width:100%;height:100%;padding:0;display:grid;place-items:center;overflow:hidden;gap:0}
+body.overlay #stage{width:min(100vw,56.25vh);height:min(100vh,177.7777778vw);margin:0;max-width:none;max-height:none;box-shadow:none;border:0;border-radius:0;flex:none;transform:none}
+body.overlay #stage canvas{display:block;width:100%;height:100%;image-rendering:auto;transform:none}
+body.overlay #admin{display:none!important}
+</style><main><section id="stage"><div id="publicStatus" role="status" style="position:absolute;z-index:20;bottom:1%;left:3%;right:3%;background:#172331ed;color:white;text-align:center;padding:1.5%;font:bold 2.8cqw Arial;border-radius:1.5cqw;pointer-events:none">Connexion à Huss City…</div><canvas id="scene" width="1080" height="1920"></canvas><div class="hud"><div class="live">● EN DIRECT · LA DOUANE DE HUSS CITY</div><div class="passport"><div class="passhead"><strong>LAISSEZ-PASSER</strong><span>HUSS CITY · N° <b id="passnum">00000</b></span></div><div class="passbody"><div class="portrait"><span id="placeholder">▣</span><img id="avatar" alt=""></div><div class="identity"><div id="who">@visiteur</div><div class="smalllabel">RAISON DE LA VISITE</div><div class="reason" id="comment">Écris ta raison dans le chat !</div></div></div><div class="job"><div class="smalllabel">MÉTIER DEMANDÉ</div><b id="profession">À déterminer</b></div><div id="verdict" class="stamp"></div><span id="scoreHUD" class="scoreHUD"></span></div><div class="likes"><div class="likesfill" id="likesfill"></div><span>♥ OBJECTIF LIKES : <b id="likes">0 / 10 000</b></span></div><div class="lineup" id="lineup"></div><div class="guardname"><span class="roundpic" id="guardpic">👮</span><div class="guardtext"><small>DOUANIER ACTUEL</small><b id="guardwho">Chef de poste</b><span id="guardtime">Poste libre</span></div></div><div class="trophy"><span class="roundpic" id="recordpic">🏆</span><div class="guardtext"><small>🏆 MEILLEUR DOUANIER</small><b id="recordwho">Aucun record</b><span id="recordtime">00:00:00</span></div></div><div class="reply" id="reply"></div><div class="gift" id="ticker"></div><div class="stats"><span class="stat">✓ <b id="yes">0</b> HABITANTS</span><span class="stat">− <b id="no">0</b> REFUSÉS</span></div><div class="cta">ÉCRIS TA RAISON DANS LE CHAT ↓</div><div class="donors"><strong>🏆 TOP DONATEURS</strong><section id="donors"></section></div></div></section><aside id="admin"><header class="adminhead"><div><span class="eyebrow">POSTE 67 / V5</span><h2>Centre de contrôle</h2></div><a class="openoverlay" href="?overlay=1" target="_blank">Ouvrir le live ↗</a></header><div class="statusbar"><span id="status">TikFinity : connexion…</span><span id="aiStatus">IA : pas encore testée</span></div><div class="metrics"><div><small>En attente</small><b id="queue">0</b></div><div><small>Acceptés</small><b id="adminYes">0</b></div><div><small>Refusés</small><b id="adminNo">0</b></div><div><small>Admission</small><b id="adminRate">—</b></div></div><nav id="tabs"><button data-tab="live" class="active">Live</button><button data-tab="intelligence">IA & voix</button><button data-tab="layout">HUD</button><button data-tab="guards">Douanier</button><button data-tab="commands">TikFinity</button><button data-tab="memory">Mémoire</button><button data-tab="history">Journal</button></nav>
+<section data-panel="live"><h3>Contrôle du passage</h3><div class="currentcard"><b id="adminCurrent">Aucun dossier</b><p id="adminReason">En attente de commentaires.</p><span id="adminScore">—</span></div><label class="switch"><input type="checkbox" id="auto" checked> Enchaîner automatiquement les passages</label><label class="switch"><input type="checkbox" id="manual"> Décision manuelle (sans IA)</label><div class="buttons"><button id="next">Suivant</button><button class="good" id="allow">✓ Accepter</button><button class="bad" id="deny">✕ Refuser</button></div><label>Animation de refus<select id="refuse"><option value="0">Aléatoire</option><option value="1">Tampon géant</option><option value="2">OVNI</option><option value="3">Demi-tour dérapage</option><option value="4">Voiture en kit</option><option value="5">Grue</option></select></label><h3>File des visiteurs</h3><div id="adminQueue" class="adminqueue"></div><div class="buttons"><button id="clear">Vider la file</button><button id="reset">Réinitialiser les scores</button></div><h3>Simulation</h3><input id="name" value="Thomas" placeholder="Pseudo"><input id="message" placeholder="Pourquoi veux-tu entrer ?" value="Je viens ouvrir une boulangerie de nuit pour les travailleurs"><button id="test">Envoyer le commentaire</button><div class="buttons"><button id="randomOne">🎲 Un passage aléatoire</button><button id="randomLoop">▶ Simulation continue</button></div><label class="switch"><input id="simAI" type="checkbox"> Utiliser la vraie IA pour les passages aléatoires</label><p class="muted" id="simInfo">Les tests utilisent des notes fixes variées et une mémoire séparée.</p><div class="buttons"><button data-gift="Rose">🌹 Rose</button><button data-gift="Heart">🫶 Cœur</button><button data-gift="Galaxy">🌌 Galaxie</button><button data-gift="Lion">🦁 Lion</button></div><label>Objectif likes<input id="goal" type="number" min="1" value="10000"></label><div class="buttons"><button id="likeTest">Simuler +100 likes</button><button id="like10k">+10 000 likes</button><button id="danceTest">Tester la danse</button><button id="resetLikes">Remettre likes à zéro</button></div><p class="muted" id="danceInfo"></p></section>
+<section data-panel="intelligence" hidden><h3>Intelligence locale</h3><label class="switch"><input type="checkbox" id="ai" checked> Activer Ollama</label><label>Modèle local (modifiable)<input id="model" list="modelList" value="gemma4:e2b"><datalist id="modelList"><option value="gemma4:e2b"><option value="gemma4:e4b"><option value="qwen3.5:4b"><option value="qwen3.5:9b"><option value="qwen3.6:27b"></datalist></label><button id="checkModels">Vérifier les modèles installés</button><p class="muted" id="modelInfo">Gemma 4 E2B : modèle récent, gratuit et local. Qwen 3.5 4B reste une alternative légère.</p><label>Seuil d'admission <b id="thresholdLabel">80 / 100</b><input type="range" id="threshold" min="0" max="100" value="80"></label><p class="muted">La note est indépendante du seuil. Note ≥ seuil = accepté ; sinon refusé. Le seuil en vigueur au verdict s’applique même pendant une analyse. Une panne IA entraîne un refus de sécurité. Le mode manuel déroge volontairement au seuil.</p><label class="switch"><input type="checkbox" id="voice" checked> Voix du douanier</label><select id="voices"><option value="">Voix française automatique</option></select><label>Vitesse de parole <input type="range" id="voiceRate" min="0.8" max="1.3" value="1.05" step="0.05"></label></section>
+<section data-panel="layout" hidden><h3>Personnaliser les HUD</h3><p class="muted">Active le mode édition pour déplacer les blocs sur l'aperçu. Les positions qui se chevauchent ou sortent du cadre sont refusées.</p><label class="switch"><input type="checkbox" id="editHUD"> Mode édition sur l'aperçu</label><label>Bloc à modifier<select id="hudSelect"></select></label><label class="switch"><input type="checkbox" id="hudVisible"> Afficher ce bloc</label><div class="fieldgrid"><label>X (%)<input type="number" id="hudX" min="0" max="100" step="0.5"></label><label>Y (%)<input type="number" id="hudY" min="0" max="100" step="0.5"></label><label>Largeur (%)<input type="number" id="hudW" min="5" max="100" step="0.5"></label><label>Hauteur (%)<input type="number" id="hudH" min="2" max="100" step="0.5"></label></div><button id="hudApply">Appliquer position / taille</button><label id="hudTextWrap">Texte du bloc<input id="hudText" maxlength="100"></label><button id="hudSaveText">Appliquer le texte</button><p class="muted" id="hudMsg" aria-live="polite"></p><label class="switch"><input type="checkbox" id="showLabels" checked> Afficher les pseudos au-dessus des voitures</label><button id="hudReset">Réinitialiser la disposition</button></section>
+<section data-panel="guards" hidden><h3>Douanier actuel</h3><div class="currentcard"><b id="adminGuard">Chef de poste</b><p id="adminGuardTime">Poste libre</p></div><h3>Record de durée consécutive</h3><div class="currentcard"><b id="adminRecord">Aucun record</b><p id="adminRecordTime">00:00:00</p></div><p class="muted">Une Galaxie nomme son expéditeur douanier. Un nouvel envoi par le même titulaire ne remet pas son chrono à zéro. Le record est conservé dans ce navigateur.</p><button id="releaseGuard">Libérer le poste</button><button id="resetRecord">Effacer le record</button></section>
+<section data-panel="commands" hidden><h3>Lien de diffusion — écran seul</h3><div class="currentcard"><input id="overlayUrl" readonly value="http://127.0.0.1:8765/overlay.html#tiktok.studio"><button id="copyOverlay">Copier le lien LIVE Studio</button><button id="openStream">Ouvrir la fenêtre du stream</button><p class="muted" id="serverInfo">Vérification du serveur…</p><p class="muted">Sources → Ajouter une source → Lien. Format 1080 × 1920. Si LIVE Studio refuse le lien local, utilise le fichier OUVRIR-STREAM.bat puis une capture de fenêtre. Garde le serveur et un seul panneau admin ouverts.</p></div><h3>Diffusion publique GitHub Pages (HTTPS)</h3><div class="currentcard"><p class="muted">Le centre de contrôle, Ollama et TikFinity restent sur ce PC. Seul l’écran visible est synchronisé via Firebase. Le lien est non répertorié, mais toute personne qui le possède peut voir les données affichées. Ne publie aucun secret sur GitHub.</p><label>Adresse GitHub Pages<input id="ghSite" type="url" placeholder="https://ton-pseudo.github.io/Huss-City/"></label><label>URL Realtime Database<input id="ghDB" type="url" placeholder="https://...firebasedatabase.app"></label><label>Clé API Web Firebase<input id="ghAPI" autocomplete="off"></label><label>E-mail du compte Firebase dédié<input id="ghEmail" type="email" autocomplete="off"></label><label>Mot de passe Firebase (non sauvegardé)<input id="ghPassword" type="password" autocomplete="off"></label><label>Salon privé par lien<input id="ghRoom" readonly></label><div class="buttons"><button id="ghNewRoom">Nouveau salon</button><button id="ghStart">Activer diffusion GitHub</button><button id="ghStop">Arrêter diffusion</button></div><p id="ghStatus" class="muted">Diffusion désactivée.</p><label>Lien HTTPS pour LIVE Studio<input id="ghLink" readonly></label><div class="buttons"><button id="ghCopy">Copier le lien HTTPS</button><button id="ghOpen">Tester dans le navigateur</button></div></div><h3>Événements automatiques</h3><p class="muted">Connecte TikFinity Desktop au live. Les commentaires, likes, Rose, Cœur, Galaxie et Lion arrivent automatiquement par l’Event API (port 21213). Ne recrée pas ces mêmes événements en webhook.</p><h3>Commandes Webhook facultatives</h3><p class="muted">Dans TikFinity : Actions & Events → New Action → Webhook (URL GET), puis crée un événement associé. Les liens sont locaux, avec une clé propre à cette installation : ne les partage pas. Si ton interface ne propose pas Webhook, les événements automatiques restent disponibles.</p><div id="commandList"></div><p class="muted" id="commandInfo"></p></section>
+<section data-panel="memory" hidden><h3>Mémoire des visiteurs</h3><label class="switch"><input type="checkbox" id="memoryEnabled" checked> Se souvenir des visiteurs</label><p class="muted">Historique local au navigateur : nombre de passages, refus, admissions, dernier motif et métier. Conservation 90 jours, maximum 2 000 visiteurs. Les tests sont séparés. La mémoire personnalise la réplique, pas la note.</p><div class="currentcard"><b id="memoryCount">0 visiteurs mémorisés</b><p id="memoryCurrent">Aucun dossier.</p></div><input id="memorySearch" placeholder="Rechercher un pseudo"><div id="memoryList" class="adminqueue"></div><button id="clearMemory">Effacer toute la mémoire</button><p class="muted">Ne conserve pas de données sensibles dans les commentaires ; informe les spectateurs de cette mémoire et efface les entrées sur demande.</p></section>
+<section data-panel="history" hidden><h3>Journal des événements</h3><div id="log"></div><button id="clearLog">Effacer le journal</button></section><footer>Garde cette page ouverte pendant le live. Les cadeaux ne garantissent pas l'admission.</footer></aside></main><script>window.addEventListener("error",function(e){var x=document.getElementById("status");if(x&&!window.hussReady)x.textContent="Erreur au démarrage : "+(e.message||"fichier manquant");});</script><script>
+// Huss City V3 — mini moteur de boîtes 3D (rotation, échelle, transparence)
+// Utilise proj(), poly(), shade() et ctx définis dans index.html.
+const SHIFT=150, EYE=[0,9,-13];
+const rotX=a=>{let c=Math.cos(a),s=Math.sin(a);return [[1,0,0],[0,c,-s],[0,s,c]]};
+const rotY=a=>{let c=Math.cos(a),s=Math.sin(a);return [[c,0,s],[0,1,0],[-s,0,c]]};
+const rotZ=a=>{let c=Math.cos(a),s=Math.sin(a);return [[c,-s,0],[s,c,0],[0,0,1]]};
+const mmul=(A,B)=>A.map((r,i)=>[0,1,2].map(j=>r[0]*B[0][j]+r[1]*B[1][j]+r[2]*B[2][j]));
+const mvec=(M,v)=>M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);
+const ROT=(yaw=0,pit=0,rol=0)=>mmul(rotY(yaw),mmul(rotX(pit),rotZ(rol)));
+const FACES=[
+ {n:[0,0,-1],v:[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1]]},
+ {n:[0,0,1],v:[[1,-1,1],[-1,-1,1],[-1,1,1],[1,1,1]]},
+ {n:[-1,0,0],v:[[-1,-1,1],[-1,-1,-1],[-1,1,-1],[-1,1,1]]},
+ {n:[1,0,0],v:[[1,-1,-1],[1,-1,1],[1,1,1],[1,1,-1]]},
+ {n:[0,1,0],v:[[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1]]}
+];
+// xf = {p:[x,y,z], R:3x3, S:[sx,sy,sz], a:alpha}
+// part = {c:[x,y,z], s:[w,h,d], col, host?:[nx,ny,nz], rp?:[pitch,roll], hide?}
+function toWorld(xf,part,u){
+  let S=xf.S||[1,1,1],sz=part.s,v=[u[0]*sz[0]/2,u[1]*sz[1]/2,u[2]*sz[2]/2];
+  if(part.rp)v=mvec(mmul(rotX(part.rp[0]||0),rotZ(part.rp[1]||0)),v);
+  v=[(v[0]+part.c[0])*S[0],(v[1]+part.c[1])*S[1],(v[2]+part.c[2])*S[2]];
+  v=mvec(xf.R,v);return [v[0]+xf.p[0],v[1]+xf.p[1],v[2]+xf.p[2]];
+}
+function partCenter(xf,part){return toWorld(xf,{c:part.c,s:[0,0,0]},[0,0,0])}
+function drawParts(parts,xf){
+  let host=(xf.p&&xf.R)?null:null;
+  let list=parts.filter(p=>!p.hide).map(p=>{let c=partCenter(xf,p);return {p,c,d:Math.hypot(c[0]-EYE[0],c[1]-EYE[1],c[2]-EYE[2])+(p.detail?-.4:0)}}).sort((a,b)=>b.d-a.d);
+  let prev=ctx.globalAlpha;ctx.globalAlpha=prev*(xf.a==null?1:xf.a);
+  for(let it of list){
+    let p=it.p;
+    if(p.host){let hn=mvec(xf.R,p.host),w=[EYE[0]-xf.p[0],EYE[1]-xf.p[1],EYE[2]-xf.p[2]];if(hn[0]*w[0]+hn[1]*w[1]+hn[2]*w[2]<=0)continue}
+    for(let f of FACES){
+      let pts=f.v.map(u=>toWorld(xf,p,u));
+      if(pts.some(q=>q[2]+13<.4))continue;
+      let n=mvec(xf.R,f.n);if(p.rp)n=mvec(mmul(rotX(p.rp[0]||0),rotZ(p.rp[1]||0)),f.n),n=mvec(xf.R,n);
+      let o=pts[0];if(n[0]*(EYE[0]-o[0])+n[1]*(EYE[1]-o[1])+n[2]*(EYE[2]-o[2])<=0)continue;
+      let br=Math.max(.55,Math.min(1.25,.7+.3*(-n[2])+.52*Math.max(0,n[1])-.25*Math.max(0,-n[1])));
+      poly(pts.map(q=>proj(q[0],q[1],q[2])),shade(p.col,br),p.edge||null);
+    }
+  }
+  ctx.globalAlpha=prev;
+}
+// Modèle de voiture (centre au sol, avant = -z, côté caméra)
+function carParts(col){
+  let W='#2c2833',L='#fff3ad',T='#e5323c';
+  return [
+    {c:[0,.58,0],s:[1.65,.62,3],col,n:'body'},
+    {c:[0,1.28,-.06],s:[1.26,.78,1.48],col:'#a4d8ea',n:'cab'},
+    {c:[0,1.735,-.06],s:[1.38,.13,1.58],col:shade(col,1.16),n:'roof'},
+    {c:[-.68,.23,-1.05],s:[.31,.4,.45],col:W,n:'w1'},{c:[.68,.23,-1.05],s:[.31,.4,.45],col:W,n:'w2'},
+    {c:[-.68,.23,1.0],s:[.31,.4,.45],col:W,n:'w3'},{c:[.68,.23,1.0],s:[.31,.4,.45],col:W,n:'w4'},
+    {c:[-.52,.55,-1.51],s:[.38,.2,.04],col:L,detail:1,host:[0,0,-1]},{c:[.52,.55,-1.51],s:[.38,.2,.04],col:L,detail:1,host:[0,0,-1]},
+    {c:[0,.46,-1.51],s:[.42,.18,.04],col:'#d7dce4',detail:1,host:[0,0,-1]},
+    {c:[-.52,.55,1.51],s:[.38,.2,.04],col:T,detail:1,host:[0,0,1]},{c:[.52,.55,1.51],s:[.38,.2,.04],col:T,detail:1,host:[0,0,1]},
+    {c:[0,.46,1.51],s:[.42,.18,.04],col:'#d7dce4',detail:1,host:[0,0,1]}
+  ];
+}
+const CAR_COLORS=['#a741cb','#36a7cc','#e2b445','#5e9fdb','#e8604c','#58b866','#ef8fb7','#8b8f99'];
+// Dessine un cube « simple » (particule) avec transformation
+function cubeAt(p,size,col,rot,a){drawParts([{c:[0,0,0],s:[size,size,size],col}],{p,R:rot||ROT(),a:a==null?1:a})}
+// Bulle de BD en coordonnées écran (tient compte du décalage de scène)
+function bubble(x,y,text,col,size){
+  ctx.save();ctx.font=`900 ${size||30}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';
+  let w=ctx.measureText(text).width+34,h=(size||30)+22;x=Math.max(w/2+8,Math.min(720-w/2-8,x));
+  ctx.lineWidth=6;ctx.strokeStyle='#19151b';ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,h/2);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x-12,y+h/2-2);ctx.lineTo(x,y+h/2+16);ctx.lineTo(x+12,y+h/2-2);ctx.fillStyle='#fff';ctx.fill();
+  ctx.fillStyle=col||'#19151b';ctx.fillText(text,x,y+2);ctx.restore();
+}
+
+</script><script>
+// Huss City V3 — voitures liées aux commentateurs, file, passage accepté
+const cars=new Map(), SLOT0=6.0, SLOTGAP=5.0, LANE_X=-.9;
+let lastVerdict=0, lastRefusal=0;
+const slotZ=i=>SLOT0+i*SLOTGAP;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const easeIn=t=>t*t, easeOut=t=>1-(1-t)*(1-t), easeIO=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function pickRefusal(){
+  let sel=Number((document.getElementById('refuse')||{}).value)||0;
+  if(sel)return sel;
+  let n;do{n=1+Math.floor(Math.random()*5)}while(n===lastRefusal);
+  return lastRefusal=n;
+}
+function gateTarget(){
+  if(state.mode==='yes'&&state.verdictAt&&Date.now()-state.verdictAt<3300)return 1;
+  return 0;
+}
+function newCar(id,name,z){
+  let h=(id*2654435761)>>>0;
+  return {id,name,col:CAR_COLORS[h%CAR_COLORS.length],jit:((h>>>8)%100)/100*.3-.15,z,tz:z,fate:null,moving:0,seen:true};
+}
+function updateCars(dt){
+  let want=[];
+  if(state.curId&&state.mode!=='idle'&&(!state.verdictAt||Date.now()-state.verdictAt<(state.mode==='yes'?ACCEPT_MS:(REFUSALS[state.variant]||REFUSALS[1]).dur)))want.push({id:state.curId,name:state.who,slot:0});
+  (state.waiting||[]).slice(0,3).forEach((p,i)=>{if(p.id)want.push({id:p.id,name:p.name,slot:i+1})});
+  for(let c of cars.values())c.seen=false;
+  for(let w of want){
+    let c=cars.get(w.id);
+    if(!c){c=newCar(w.id,w.name,w.slot===0?24:44);cars.set(w.id,c)}
+    c.seen=true;c.name=w.name;c.tz=slotZ(w.slot);c.slot=w.slot;
+  }
+  // nouveau verdict -> destin de la voiture courante
+  if(state.verdictAt&&state.verdictAt!==lastVerdict){
+    lastVerdict=state.verdictAt;
+    let c=cars.get(state.curId);
+    if(c&&Date.now()-state.verdictAt<REFUSAL_MAX_MS+500)c.fate={type:state.mode==='yes'?'yes':'no',variant:state.variant||1,t0:state.verdictAt,z0:c.z,x0:LANE_X+c.jit};
+  }
+  for(let [id,c] of cars){
+    if(c.fate){
+      let dur=c.fate.type==='yes'?ACCEPT_MS:(REFUSALS[c.fate.variant]||REFUSALS[1]).dur;
+      if(Date.now()-c.fate.t0>dur)cars.delete(id);
+      continue;
+    }
+    if(!c.seen){cars.delete(id);continue}
+    let d=c.tz-c.z,step=clamp(d*2.8*dt/1000,-16*dt/1000,16*dt/1000);
+    c.moving=Math.abs(step)>.002?1:0;c.z+=step;
+  }
+}
+const ACCEPT_MS=3600;
+// pose = {x,y,z,yaw,pit,rol,S,a,bubble,fx,parts,noCar,anchor}
+function basePose(c){return {x:LANE_X+c.jit,y:c.moving?Math.abs(Math.sin(c.z*5))*.035:0,z:c.z+1.5,yaw:0,pit:0,rol:0,S:[1,1,1],a:1}}
+function acceptPose(c,age){
+  let p=basePose(c),z0=c.fate.z0+1.5,t=age/1000;
+  p.x=c.fate.x0;
+  if(t<.45){p.y=Math.abs(Math.sin(t*14))*.12;p.bubble='POUET !'}
+  else{
+    let k=clamp((t-.45)/2.1,0,1);p.z=z0-easeIn(k)*(z0+13);
+    p.y=Math.abs(Math.sin(t*11))*.05*(1-k);p.pit=-.04*Math.sin(Math.min(1,k*3)*Math.PI);
+    if(t<1.2)p.bubble='MERCI !';
+    p.fx=(pass)=>{ // petits nuages de gaz derrière
+      for(let i=0;i<6;i++){let lag=i*.07,kk=clamp((t-.45-lag)/2.1,0,1);if(kk<=0||kk>=.85)continue;
+        let zz=z0-easeIn(kk)*(z0+13)+1.7+i*.05,a=.55*(1-i/6)*(1-kk);
+        cubeAt([p.x-.35+((i*37)%7)/10,.35+i*.06,zz],.35+i*.08,'#eceff1',ROT(i,0,i),a)}
+    };
+  }
+  return p;
+}
+function carPose(c){
+  if(!c.fate)return basePose(c);
+  let age=Date.now()-c.fate.t0;
+  return c.fate.type==='yes'?acceptPose(c,age):REFUSALS[c.fate.variant](c,age);
+}
+function drawOneCar(c,pose,t){
+  if(pose.noCar)return;
+  let R=ROT(pose.yaw,pose.pit,pose.rol);
+  drawParts(pose.parts||carParts(c.col),{p:[pose.x,pose.y,pose.z],R,S:pose.S,a:pose.a});
+}
+function drawCars(t,near){
+  let list=[];
+  for(let c of cars.values()){let pose=carPose(c);c.pose=pose;let zf=pose.z-1.5;if((zf<5.4)===near||pose.forceFar&&!near)list.push([c,pose])}
+  list.sort((a,b)=>b[1].z-a[1].z);
+  for(let [c,pose] of list){
+    if(pose.fx)pose.fx(near,t);
+    drawOneCar(c,pose,t);
+    if(pose.fx2)pose.fx2(near,t);
+  }
+}
+// Pseudos (et bulles) dessinés en écran par-dessus la scène
+function drawLabels(t){
+  if(state.showLabels===false)return;let used=[];
+  let list=[...cars.values()].filter(c=>c.pose&&c.pose.a>.05&&!c.pose.noLabel);
+  list.sort((a,b)=>b.pose.z-a.pose.z);
+  for(let c of list){
+    let p=c.pose,top=p.anchorY!=null?p.anchorY:2.45*(p.S?p.S[1]:1)+p.y+.45,az=p.anchorZ!=null?p.anchorZ:p.z;
+    let ax=p.anchorX!=null?p.anchorX:p.x;
+    if(az+13<1)continue;
+    let [sx,sy]=proj(ax,top,az);sy-=SHIFT;
+    let scale=1200/(az+13),fs=Math.round(clamp(.42*scale,19,28)),name='@'+String(c.name).replace(/^@/,'');
+    if(name.length>15)name=name.slice(0,14)+'…';
+    ctx.save();ctx.globalAlpha=p.labelA==null?1:p.labelA;ctx.font=`900 ${fs}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';
+    let w=ctx.measureText(name).width+fs*.9,h=fs*1.45;let pos=labelPosition(sx,sy,w,h,used);if(!pos){ctx.restore();continue} [sx,sy]=pos;
+    ctx.fillStyle='#fffdf4';ctx.strokeStyle=c.col;ctx.lineWidth=Math.max(4,fs*.2);
+    ctx.beginPath();ctx.roundRect(sx-w/2,sy-h/2,w,h,h/2);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#19151b';ctx.lineWidth=2.5;ctx.stroke();
+    ctx.fillStyle='#19151b';ctx.fillText(name,sx,sy+1);ctx.restore();
+    if(p.bubble){let by=sy-h/2-34+(p.bubbleDy||0),bx=sx+(p.bubbleDx||0);let q=labelPosition(bx,by,Math.min(360,p.bubble.length*(fs+4)*.65+34),fs+45,used);if(q)bubble(q[0],q[1],p.bubble,p.bubbleCol,fs+4);}
+  }
+}
+
+</script><script>
+// Huss City V3 — 5 animations de refus (fonctions du temps écoulé depuis le verdict)
+const REFUSAL_MAX_MS=4400;
+const REFUSAL_NAMES=['','Tampon géant','OVNI','Demi-tour dérapage','Voiture en kit','Grue'];
+const REFUSALS=[null];
+const lerp=(a,b,k)=>a+(b-a)*k;
+function puff(x,y,z,size,a,col){if(a>.02)cubeAt([x,y,z],size,col||'#eef0f2',ROT(x*3,y,z),a)}
+function stars(cx,cy,cz,t,n,r){for(let i=0;i<n;i++){let a=t*6+i*Math.PI*2/n;cubeAt([cx+Math.cos(a)*r,cy+Math.sin(a*2)*.1,cz+Math.sin(a)*r*.6],.28,'#ffe36a',ROT(a,a,0))}}
+function ball(y0,vy,floor,t){let y=y0,v=vy,tt=t;for(let k=0;k<4;k++){let disc=v*v+19.6*(y-floor),s=(v+Math.sqrt(Math.max(0,disc)))/9.8;if(tt<=s)return y+v*tt-4.9*tt*tt;tt-=s;v=(v-9.8*s)*-.38;y=floor;if(Math.abs(v)<.6)return floor}return floor}
+
+// 1 — Tampon géant : le tampon écrase la voiture, qui s'envole comme une feuille de papier
+REFUSALS[1]=Object.assign((c,age)=>{
+  let t=age/1000,p=basePose(c),zc=c.fate.z0+1.5,x=c.fate.x0;p.x=x;p.z=zc;
+  let yb,sq=1;
+  if(t<.6){yb=lerp(15,1.85,easeIn(t/.6));p.bubble=t>.2?'EH ?!':null}
+  else if(t<2.0){yb=lerp(1.85,.2,easeOut(clamp((t-.6)/.08,0,1)));sq=1-.88*easeOut(clamp((t-.6)/.08,0,1));p.bubble='TAMPONNÉ !';p.bubbleCol='#d4202c'}
+  else if(t<2.5){let k=easeOut((t-2)/.5);yb=lerp(.2,15,k);sq=.12}
+  else{yb=99;sq=.12}
+  p.S=[1+(1-sq)*.28,sq,1+(1-sq)*.22];
+  if(t>=2.5){ // la voiture-papier s'envole en tourbillonnant
+    let k=clamp((t-2.5)/1.9,0,1);p.x=x-easeIn(k)*5.5;p.z=zc+easeIn(k)*16;p.y=.15+Math.sin(k*Math.PI*3)*.9*k+k*1.2;p.yaw=k*14;p.rol=Math.sin(k*18)*.6;p.a=1-clamp((k-.7)/.3,0,1);p.labelA=p.a;
+    p.bubble=k<.45?'JE SUIS PLATE…':null;
+  }
+  p.anchorY=(t<2.0?Math.min(yb+2.6,4.6):p.y+1.6);p.anchorX=p.x;
+  p.fx2=()=>{
+    if(yb>=60)return;
+    let bz=zc,w=3.4,d=3.5;
+    drawParts([{c:[0,.25,0],s:[w,.5,d],col:'#c1272d'},{c:[0,.62,0],s:[w-.5,.25,d-.5],col:'#a31d24'},{c:[0,1.5,0],s:[.7,1.5,.7],col:'#7a4a2a'},{c:[0,2.4,0],s:[1.3,.35,.55],col:'#8d5a36'}],{p:[x,yb,bz],R:ROT(),a:1});
+    let fp=proj(x,yb+.28,bz-d/2-.02),sc=1200/(bz-d/2+13);ctx.save();ctx.font=`900 ${.62*sc}px Arial`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.lineWidth=1.5;ctx.fillText('REFUSÉ',fp[0],fp[1]);ctx.restore();
+    if(t>=2.0&&t<3.6)stars(x,.9,zc,t,5,1.1);
+    if(t>=.6&&t<1.1){let k=(t-.6)/.5;for(let i=0;i<8;i++){let a=i*.8;puff(x+Math.cos(a)*(1.5+k*2.2),.3+k*.5,zc+Math.sin(a)*(1.8+k*2),.45,1-k)}}
+  };
+  return p;
+},{dur:4400});
+
+// 2 — OVNI : un rayon enlève la voiture
+REFUSALS[2]=Object.assign((c,age)=>{
+  let t=age/1000,p=basePose(c),zc=c.fate.z0+1.5,x=c.fate.x0;p.x=x;p.z=zc;
+  let ux,uy,uz;
+  if(t<.9){let k=easeOut(t/.9);ux=lerp(x+9,x,k);uy=lerp(11,4.9,k);uz=zc+lerp(6,0,k)}
+  else if(t<3.4){ux=x+Math.sin(t*3)*.15;uy=4.9+Math.sin(t*5)*.1;uz=zc}
+  else{let k=easeIn((t-3.4)/1);ux=x-k*3;uy=4.9+k*10;uz=zc+k*55}
+  let beam=t>.9&&t<3.2,lift=clamp((t-1.1)/1.7,0,1);
+  if(beam){p.y=easeIn(lift)*2.5;p.yaw=lift*lift*9;p.pit=Math.sin(t*9)*.08*lift;p.rol=Math.sin(t*7)*.1*lift;p.bubble=t<2.6?'ENLEVÉ !':null;p.bubbleCol='#2a8f4a'}
+  if(t>=3.2){p.y=2.5;p.noCar=true}
+  if(t>=2.6&&t<3.2){let s=Math.max(.001,1-(t-2.6)/.6);p.S=[s,s,s]}
+  p.anchorY=p.y+2.3;p.noLabel=t>3.2;p.bubbleDx=-105;p.bubbleDy=18;
+  if(t>=3.2)p.a=0;
+  p.fx=()=>{
+    if(!beam)return;
+    let g=ctx.createLinearGradient(0,proj(0,uy,uz)[1],0,proj(0,0,uz)[1]);g.addColorStop(0,'rgba(255,245,150,.75)');g.addColorStop(1,'rgba(255,245,150,.25)');
+    let a=proj(ux-.8,uy-.3,uz),b=proj(ux+.8,uy-.3,uz),cc=proj(x+1.9,0,uz),d=proj(x-1.9,0,uz);
+    ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...cc);ctx.lineTo(...d);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+    for(let i=0;i<7;i++){let k=((t*1.4+i/7)%1);puff(x+Math.sin(i*5)*.9,k*5.5,zc,.18,.8*(1-k),'#fff7b0')}
+  };
+  p.fx2=()=>{
+    let col=['#ff6b6b','#ffe66b','#6bff9c','#6bc1ff'];
+    drawParts([{c:[0,0,0],s:[3.8,.34,3.8],col:'#9aa3b5'},{c:[0,.3,0],s:[2.6,.3,2.6],col:'#b9c2d3'},{c:[0,.68,0],s:[1.5,.5,1.5],col:'#7fdcff'},{c:[0,-.25,0],s:[1.2,.22,1.2],col:'#6c748a'}].concat([0,1,2,3,4,5,6,7].map(i=>({c:[Math.cos(i*.785)*1.75,0,Math.sin(i*.785)*1.75],s:[.3,.2,.3],col:col[(i+Math.floor(t*5))%4]}))),{p:[ux,uy,uz],R:ROT(t*2),a:1});
+    if(t>3.4&&t<3.9)stars(ux,uy,uz,t,4,2);
+  };
+  return p;
+},{dur:4400});
+
+// 3 — Demi-tour en dérapage
+function driftXYZ(c,t){let zc=c.fate.z0+1.5,x=c.fate.x0,k=clamp((t-.5)/1.0,0,1);let X=lerp(x,x-2.3,easeOut(k)),Z=zc-1.1*Math.sin(k*Math.PI)+(t>1.9?easeIn(clamp((t-1.9)/2.3,0,1))*40:0);return [X,Z,k]}
+REFUSALS[3]=Object.assign((c,age)=>{
+  let t=age/1000,p=basePose(c),[X,Z,k]=driftXYZ(c,t);p.x=X;p.z=Z;
+  p.yaw=Math.PI*easeOut(k);p.rol=.18*Math.sin(k*Math.PI)*-1;
+  if(t<.5)p.x+=Math.sin(t*90)*.03;
+  if(t>1.9){p.pit=-.05;p.a=1-clamp((t-3.9)/.5,0,1);p.labelA=1-clamp((t-3.2)/.9,0,1)}
+  p.bubble=t>.15&&t<2.6?(t<.6?'NON ?!':'DEMI-TOUR !'):null;
+  p.fx=()=>{
+    for(let i=0;i<14;i++){let te=.5+i*.09;if(t<te||te>2.3)continue;let [X2,Z2]=driftXYZ(c,te),a=clamp(1-(t-te)/1.2,0,1)*.9,s=.45+(t-te)*1.1;
+      puff(X2+(i%2?-.7:.7),.3+(t-te)*.5,Z2+(i%3-1)*.6,s,a,'#d5d7db')}
+  };
+  return p;
+},{dur:4400});
+
+// 4 — Voiture en kit : les pièces se détachent, puis POUF
+const KIT_V={body:[0,2.2,.4],cab:[0,5.5,-1.2],roof:[1.2,8,1.6],w1:[-4,3.6,-2.2],w2:[4,3.2,-1.8],w3:[-3.2,3,2.6],w4:[3.4,3.8,3]};
+REFUSALS[4]=Object.assign((c,age)=>{
+  let t=age/1000,p=basePose(c),zc=c.fate.z0+1.5,x=c.fate.x0;p.x=x;p.z=zc;p.anchorY=2.7;p.anchorZ=zc;p.anchorX=x;
+  if(t<.55){p.x+=Math.sin(t*80)*.04;p.y+=Math.abs(Math.sin(t*30))*.05;p.bubble=t>.1?'HMM…':null}
+  else{
+    let tt=t-.55,parts=carParts(c.col).map((q,i)=>{
+      let id=q.n||'det'+i,v=KIT_V[id]||[(i%3-1)*3,2.5+(i%4),(i%5-2)];
+      let s=q.s.slice(),k=clamp((t-3.1-i*.03)/.55,0,1);
+      let fl=Math.max(.001,1-easeIn(k));
+      let cc=[q.c[0]+v[0]*tt*(id==='body'?.15:1),ball(q.c[1],v[1],q.s[1]/2,tt),q.c[2]+v[2]*tt*(id==='body'?.15:1)];
+      let nq=Object.assign({},q,{c:cc,s:s.map(z=>z*fl),host:null,rp:id==='body'?[0,0]:id==='cab'?[tt*.9,tt*.6]:id==='roof'?[tt*1.8,tt*1.2]:/^w/.test(id)?[tt*v[0]*1.4,0]:[tt*(i%3+1)*1.5,tt*1.1]});
+      return nq;
+    });
+    p.parts=parts;p.bubble=t<3.0?'LIVRÉE EN KIT !':null;p.bubbleCol='#e07a10';
+    if(t>3.2){p.fx2=()=>{let k=clamp((t-3.2)/.8,0,1);for(let i=0;i<10;i++){let a=i*.63;puff(x+Math.cos(a)*(.5+k*2.5),.4+k*1.4*(1+(i%3)*.3),zc+Math.sin(a)*(.5+k*2),.5+k*.4,1-k)}}}
+    p.labelA=1-clamp((t-3.3)/.7,0,1);
+  }
+  return p;
+},{dur:4300});
+
+// 5 — Grue : soulève le véhicule et l'emporte hors cadre.
+REFUSALS[5]=Object.assign((c,age)=>{
+  let t=age/1000,p=basePose(c),z=c.fate.z0+1.5,x=c.fate.x0;
+  let approach=easeIO(clamp(t/.8,0,1)),lift=easeIO(clamp((t-.8)/1.15,0,1)),exit=easeIn(clamp((t-2.0)/2.15,0,1));
+  p.x=x-10*exit;p.z=z;p.y=5.1*lift;p.rol=.08*Math.sin(t*5)*lift;p.a=1-clamp((t-3.85)/.55,0,1);p.labelA=p.a;
+  p.bubble=t>.85&&t<2.8?'EN FOURRIÈRE !':null;
+  p.fx2=()=>{
+    const base=x-5.8-10*exit, hookX=x-5.8*(1-approach)-10*exit, hookY=2.0+5.1*lift;
+    if(p.a<=0)return;ctx.save();ctx.globalAlpha=p.a;
+    cube(base-.4,0,z-.4,.8,8.5,.8,'#e1ad29');cube(base-.6,8.1,z-.55,6.6,.45,1.1,'#e9b935');cube(base-1.6,7.8,z-.7,1.6,.85,1.4,'#59616b');
+    let a=proj(hookX,8.15,z),b=proj(hookX,hookY,z);ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=5;ctx.strokeStyle='#4b4d55';ctx.stroke();
+    let l=proj(p.x-.7,p.y+1.65,z),r=proj(p.x+.7,p.y+1.65,z);if(t>.8){ctx.beginPath();ctx.moveTo(...l);ctx.lineTo(...b);ctx.lineTo(...r);ctx.stroke()}
+    cube(hookX-.18,hookY-.12,z-.16,.36,.25,.32,'#555b62');ctx.restore();
+  };return p;
+},{dur:4400});
+
+</script><script>
+const $=id=>document.getElementById(id), overlay=true; if(overlay){document.body.classList.add('overlay');document.title='Huss City 67 — Studio HD 1080p';}let channel={postMessage(){},onmessage:null};try{if(typeof BroadcastChannel==='function')channel=new BroadcastChannel('huss-city-v5')}catch(e){};let state={who:'DOUANIER',comment:'Pourquoi veux-tu entrer ? Écris dans le chat !',reply:'Les candidatures sont ouvertes.',verdict:'EN ATTENTE',yes:0,no:0,avatar:'',ticker:'ROSE : PRIORITÉ • GALAXIE : DEVIENS DOUANIER',mode:'idle',profession:'À déterminer',passnum:0,waiting:[],donors:[],likes:0,goal:10000,effect:0},queue=[],jobSeq=0,busy=false,current=null,token=0,ws,priority=new Set(),friendly=new Set();function render(){for(const k of ['comment','reply','yes','no','ticker','profession'])$(k).textContent=state[k];$('who').textContent=state.mode==='idle'?'@visiteur':'@'+state.who.replace(/^@/,'');$('passnum').textContent=String(state.passnum||0).padStart(5,'0');let v=$('verdict'),mode=state.mode;v.textContent=mode==='yes'?'ACCEPTÉ':mode==='no'?'REFUSÉ':mode==='thinking'?'INSPECTION':'';if(v.className!=='stamp '+mode)v.className='stamp '+mode;$('reply').classList.remove('idle','thinking','yes','no');$('reply').classList.add(mode);$('avatar').style.display=state.avatar?'block':'none';$('placeholder').style.display=state.avatar?'none':'block';if(state.avatar&&$('avatar').src!==state.avatar)$('avatar').src=state.avatar;$('queue').textContent=overlay?(state.queueLen||0):queue.length;let n=$('lineup');n.replaceChildren();{let e=document.createElement('span');e.className='qempty';e.textContent=state.queueLen?('🚗 '+state.queueLen+' en attente'):'File d’attente vide';n.append(e)}$('likes').textContent=state.likes.toLocaleString('fr-FR')+' / '+state.goal.toLocaleString('fr-FR');$('likesfill').style.width=Math.min(100,state.likes/state.goal*100)+'%';let d=$('donors');d.replaceChildren();if(!state.donors.length){d.textContent='Aucun cadeau pour le moment'}else state.donors.forEach((p,i)=>{let line=document.createElement('div'),name=document.createElement('span'),count=document.createElement('span');name.textContent=(i+1)+'. @'+p.name;count.textContent=p.coins+' 🪙';line.append(name,count);d.append(line)});if(typeof renderExtras==='function')renderExtras();if(typeof renderV5==='function')renderV5()}function publish(){state.queueLen=queue.length;state.waiting=queue.slice(0,5).map(x=>({id:x.id,name:x.name,avatar:x.avatar}));render();channel.postMessage({state});if(typeof relayState==='function')relayState()}channel.onmessage=e=>{if(!overlay&&e.data.request&&window.hussReady)publish();};function log(s){$('log').textContent=(new Date().toLocaleTimeString()+' '+s+'\n'+$('log').textContent).slice(0,3500)}
+const ctx=$('scene').getContext('2d'), W=720,H=1280;ctx.setTransform($('scene').width/W,0,0,$('scene').height/H,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';const proj=(x,y,z)=>[310+x*1200/(z+13),420+(9-y)*1200/(z+13)];function poly(points,color,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}}function plane(points,c,s){poly(points.map(p=>proj(...p)),c,s)}function shade(c,n){let v=parseInt(c.slice(1),16);return '#'+[v>>16,(v>>8)&255,v&255].map(x=>Math.max(0,Math.min(255,Math.round(x*n))).toString(16).padStart(2,'0')).join('')}function cube(x,y,z,w,h,d,c){let X=x+w,Y=y+h,Z=z+d;plane([[x,y,z],[X,y,z],[X,Y,z],[x,Y,z]],c);if(x>0)plane([[x,y,z],[x,y,Z],[x,Y,Z],[x,Y,z]],shade(c,.70));else if(X<0)plane([[X,y,z],[X,y,Z],[X,Y,Z],[X,Y,z]],shade(c,.70));plane([[x,Y,z],[X,Y,z],[X,Y,Z],[x,Y,Z]],shade(c,1.22))}function front(x,y,z,w,h,c){plane([[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]],c)}function textAt(s,x,y,z,size,c){let p=proj(x,y,z);ctx.font=`900 ${size*1200/(z+13)}px Arial`;ctx.fillStyle=c;ctx.textAlign='center';ctx.fillText(s,...p)}function road(){let g=ctx.createLinearGradient(0,0,0,700);g.addColorStop(0,'#527bd3');g.addColorStop(.55,'#c5b6eb');g.addColorStop(1,'#ffdfa6');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff1d2';for(let i=0;i<8;i++){ctx.beginPath();ctx.ellipse(i*115-30,55+Math.sin(i*2)*28,105,46,0,0,Math.PI*2);ctx.fill()}plane([[-90,0,180],[90,0,180],[45,0,-9],[-45,0,-9]],'#7fbb70');plane([[-4.7,.04,180],[2.5,.04,180],[2.5,.04,-9],[-4.7,.04,-9]],'#30333d');for(let x of [-5,2.5]){plane([[x,.07,180],[x+1.5,.07,180],[x+1.5,.07,-9],[x,.07,-9]],'#d4d7da');plane([[x,.10,180],[x+.12,.10,180],[x+.12,.10,-9],[x,.10,-9]],'#f7f8e9')}for(let z=-9;z<180;z+=7)plane([[-1.2,.09,z],[-.98,.09,z],[-.98,.09,z+3.1],[-1.2,.09,z+3.1]],'#f9f8e9');for(let z=-9;z<4;z+=.52){for(let x=-12;x<12;x+=.85){let xx=x+(Math.round(z/.52)%2)*.4;if(xx<2.5&&xx+.79>-4.7)continue;plane([[xx,.12,z],[xx+.79,.12,z],[xx+.79,.12,z+.47],[xx,.12,z+.47]],['#b1aa9b','#898d98','#d6c4a8','#a6a4a0'][Math.abs(Math.round(x*13+z*17))%4],'#6c6d72')}}}function building(x,z,w,h,d,c){cube(x,0,z,w,h,d,c);cube(x-.12,h,z-.12,w+.24,.25,d+.24,'#f9e9cc');for(let i=0;i<Math.floor(w/.9);i++)for(let j=0;j<Math.floor((h-.7)/1.2);j++){let xx=x+.22+i*.9,yy=.65+j*1.2;front(xx,yy,z-.01,.62,.75,'#403d60');front(xx+.07,yy+.08,z-.02,.48,.60,'#a9d8e6');front(xx+.30,yy+.08,z-.03,.07,.6,'#fff0d6')}let side=x>0?x-.015:x+w+.015;for(let i=0;i<Math.floor(d/.95);i++)for(let j=0;j<Math.floor((h-.7)/1.2);j++){let zz=z+.2+i*.95,yy=.65+j*1.2;plane([[side,yy,zz],[side,yy,zz+.62],[side,yy+.75,zz+.62],[side,yy+.75,zz]],'#36495e');plane([[side,yy+.08,zz+.07],[side,yy+.08,zz+.55],[side,yy+.67,zz+.55],[side,yy+.67,zz+.07]],'#99c9d7')}}function tree(x,z){cube(x-.12,0,z,.24,1.75,.24,'#8e6241');cube(x-.65,1.45,z-.4,1.3,1.4,1.25,'#308c50');cube(x-.47,2.65,z-.24,.95,.6,.95,'#54aa5d')}function lamp(x,z){cube(x,0,z,.10,3.8,.10,'#343448');cube(x-.42,3.65,z,.56,.14,.12,'#343448');cube(x-.42,3.48,z,.30,.15,.25,'#ffdf8a')}function car(x,z,c){cube(x,.27,z,1.65,.62,3.0,c);cube(x+.19,.89,z+.7,1.26,.78,1.48,'#a4d8ea');cube(x+.13,1.67,z+.65,1.38,.13,1.58,shade(c,1.16));for(let xx of [x+.12,x+1.19]){cube(xx,.03,z+.22,.31,.40,.45,'#2c2833');cube(xx,.03,z+2.25,.31,.40,.45,'#2c2833')}front(x+.12,.45,z-.015,.38,.20,'#fff3ad');front(x+1.15,.45,z-.015,.38,.20,'#fff3ad');front(x+.62,.36,z-.02,.42,.18,'#d7dce4')}function guard(t){let x=3.55,z=7.6,y=1.15,bob=Math.sin(t/350)*.045,dance=typeof danceActive==='function'&&danceActive(),phase=t/115,armL=dance?.38+.29*Math.sin(phase):0,armR=dance?.38-.29*Math.sin(phase):0;if(dance){x+=.23*Math.sin(phase*.65);y+=.09+.13*Math.abs(Math.sin(phase));bob+=.055*Math.sin(phase)}cube(x+.03,y,z,.42,.66,.46,'#24396c');cube(x+.55,y,z,.42,.66,.46,'#24396c');cube(x,y+.6,z,1.02,1.06,.53,'#2465dc');cube(x-.34,y+.68+armL,z,.32,.88,.40,'#2865d6');cube(x+1.05,y+.75+bob+armR,z-.18,.36,.83,.46,'#2b65d4');cube(x-.34,y+.61+armL,z-.01,.32,.26,.4,'#edbb88');cube(x+1.05,y+.58+bob+armR,z-.19,.36,.29,.46,'#edbb88');front(x+.17,y+1.08,z-.01,.20,.25,'#f8ce47');front(x,y+.64,z-.01,1.02,.12,'#23304e');cube(x+.05,y+1.67+bob,z-.06,.91,.94,.71,'#edbc90');front(x+.05,y+2.45+bob,z-.07,.91,.19,'#53382b');for(let xx of [x+.18,x+.65]){front(xx,y+2.13+bob,z-.08,.15,.13,'#fff8e9');front(xx+.06,y+2.13+bob,z-.09,.06,.12,'#242333');front(xx-.035,y+2.30+bob,z-.09,.19,.075,'#5e3a2a')}front(x+.39,y+1.87+bob,z-.09,.25,state.mode==='idle'?.055:.06+Math.abs(Math.sin(t/120))*.10,'#633b34');cube(x-.05,y+2.57+bob,z-.13,1.12,.24,.89,'#f9f3da');cube(x+.04,y+2.78+bob,z-.08,.94,.13,.71,'#2d4d95')}
+let gate=0,last=0;function draw(t){let dt=Math.min(50,t-last||16);last=t;gate+=(gateTarget()-gate)*Math.min(1,dt/180);ctx.save();ctx.translate(0,-SHIFT);ctx.beginPath();ctx.rect(0,0,W,H+SHIFT);ctx.clip();road();for(let z=76,i=0;z>=11;z-=5.5,i++){building(-9.4,z,3.9,4.7+(i%3)*.65,4.9,['#d97c57','#e8b44e','#a28bd7','#77b0ce'][i%4]);building(5.3,z,3.7,4.4+(i%3)*.8,4.9,['#f0c151','#8cb9df','#e88d8c','#9dcf9d'][i%4]);lamp(-4.9,z);lamp(2.9,z);if(i%2===0)tree(-5.4,z+.9)}updateCars(dt);drawCars(t,false);tree(-5.4,8);cube(3.0,0,7.3,3.7,.20,3.8,'#b3b0a7');cube(3.05,.2,7.5,3.35,.93,3.5,'#fff4d9');cube(3.03,1.13,7.4,3.4,.16,3.65,'#304d9a');cube(3.07,1.29,10.45,3.2,3.1,.20,'#f3d16b');cube(6.13,1.29,7.5,.15,3.1,3.12,'#d9b052');for(let x of [3.1,6.12])cube(x,1.29,7.5,.13,3.12,.15,'#364354');guard(t);cube(2.83,4.41,7.25,3.77,.25,3.85,'#2c4da0');cube(2.72,4.66,7.16,4.0,.22,4.03,'#fff2d6');for(let i=0;i<10;i++){let p=proj(2.85+i*.4,4.39,7.12);ctx.beginPath();ctx.arc(...p,4.4,0,Math.PI*2);ctx.fillStyle=['#fff0a0','#9cffc4','#ffadd6','#b0d7ff'][i%4];ctx.shadowBlur=8;ctx.shadowColor=ctx.fillStyle;ctx.fill();ctx.shadowBlur=0}textAt('67',4.72,.38,7.39,.66,'#248d66');for(let x of [2.74,6.25]){cube(x,0,5.9,.26,.86,.27,'#f6c746');cube(x,.33,5.88,.27,.15,.29,'#3f3e43')}cube(2.23,0,5.1,.42,1.12,.5,'#edc647');let p=proj(2.44,1.12,5.07),q=proj(2.44-7.4*Math.cos(gate*1.45),1.12+7.4*Math.sin(gate*1.45),5.07);ctx.lineWidth=13;ctx.lineCap='butt';for(let i=0;i<14;i++){ctx.beginPath();ctx.moveTo(p[0]+(q[0]-p[0])*i/14,p[1]+(q[1]-p[1])*i/14);ctx.lineTo(p[0]+(q[0]-p[0])*(i+1)/14,p[1]+(q[1]-p[1])*(i+1)/14);ctx.strokeStyle=i%2?'#fff5ed':'#e33943';ctx.stroke()}let light=proj(2.42,1.27,5.04);ctx.beginPath();ctx.arc(...light,8,0,Math.PI*2);ctx.fillStyle=state.mode==='yes'?'#38f77e':state.mode==='no'?'#ff3e42':'#ffd849';ctx.fill();drawCars(t,true);ctx.restore();drawLabels(t);if(typeof drawDance==='function')drawDance(t);if(Date.now()-state.effect<2600){ctx.fillStyle=`rgba(255,30,45,${.10+.11*Math.abs(Math.sin(t/100))})`;ctx.fillRect(0,0,W,H)}requestAnimationFrame(draw)}requestAnimationFrame(draw);
+
+function speak(s){if(!$('voice').checked||overlay)return;try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='fr-FR';u.rate=Number($('voiceRate').value)||1.05;let v=speechSynthesis.getVoices();u.voice=v.find(x=>x.name===$('voices').value)||v.find(x=>x.lang.startsWith('fr'))||null;speechSynthesis.speak(u)}catch(e){}}function voices(){if(!('speechSynthesis' in window))return;let s=$('voices'),old=s.value;s.replaceChildren(new Option('Voix française automatique',''));for(let v of speechSynthesis.getVoices())if(v.lang.startsWith('fr'))s.add(new Option(v.name,v.name));s.value=old}if(!overlay){try{voices();if(window.speechSynthesis)window.speechSynthesis.onvoiceschanged=voices}catch(e){console.warn('Voix indisponible',e)}}
+const pick=a=>a[Math.floor(Math.random()*a.length)];function fallback(c){return {accept:false,score:null,reply:pick(['Dossier non validé. Il faudra une raison vraiment convaincante.','Sans validation, la barrière reste fermée. Retente avec un vrai projet.','Pas de passage sans dossier solide.']),profession:'Non attribué'}}function finish(a,r){if(!current)return;token++;state.mode=a?'yes':'no';state.verdictAt=Date.now();state.variant=a?0:pickRefusal();state.verdict=a?'ACCÈS AUTORISÉ':'ACCÈS REFUSÉ';state.reply=r;state[a?'yes':'no']++;log(state.who+' : '+state.verdict);if(typeof rememberVisit==='function')rememberVisit(current,a);current=null;publish();speak(r);setTimeout(()=>{busy=false;if($('auto').checked)next();else publish()},Math.max(5000,Math.min(14000,r.length*75)))}async function next(){if(busy||!queue.length)return;busy=true;current=queue.shift();let job=current;job.t0=Date.now();let id=++token;Object.assign(state,{curId:job.id,verdictAt:0,who:job.name,comment:job.comment,avatar:job.avatar||'',passnum:state.passnum+1,profession:'Non attribué',score:null,reply:'Le douanier examine le dossier…',verdict:'INSPECTION',mode:'thinking'});publish();if($('manual').checked)return;let r;if(job.demo&&!$('simAI').checked){r=demoResult(job);$('aiStatus').textContent='IA : simulation à notes fixes'}else if($('ai').checked){try{let response=await fetch('/judge',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({comment:job.comment,model:$('model').value,threshold:Number($('threshold').value),history:memoryFor(job)})});r=await response.json();if(!response.ok||!Number.isInteger(r.score)||r.score<0||r.score>100||typeof r.reply_yes!=='string'||typeof r.reply_no!=='string')throw Error();$('aiStatus').textContent=r.model==='règle locale'?'IA : refus automatique (motif banal)':'IA : '+r.model+' actif'}catch(e){$('aiStatus').textContent='IA : indisponible — refus de sécurité';r=fallback(job.comment)}}else{r=fallback(job.comment);$('aiStatus').textContent='IA : désactivée — refus de sécurité'}await new Promise(r=>setTimeout(r,Math.max(0,1900-(Date.now()-job.t0))));if(id!==token)return;state.score=Number.isInteger(r.score)?r.score:null;state.thresholdUsed=Number($('threshold').value);r.accept=state.score!==null&&state.score>=state.thresholdUsed;let reply=r.accept?r.reply_yes:r.reply_no;reply=clean(reply||r.reply||'Dossier non validé.',220);state.profession=r.accept?clean(r.profession||'Visiteur',36):'Non attribué';reply=personalize(job,reply,r.accept);if(friendly.delete(job.key))reply=(r.accept?'Très bien ! ':'Désolé ! ')+reply;finish(r.accept,reply)}function clean(s,n){return String(s||'').replace(/[\x00-\x1f]/g,' ').slice(0,n)}function enqueue(d){let key=clean(d.userId||d.uniqueId||d.nickname||'Visiteur',80),comment=clean(d.comment,220);if(!comment.trim()||queue.length>=100)return;let name=clean(d.uniqueId||d.nickname||'Visiteur',40);let avatar=String(d.profilePictureUrl||'');if(!/^https:\/\//.test(avatar))avatar='';if(avatar)viewerAvatars.set(key,avatar);let job={id:++jobSeq,key,name,comment,avatar,simulation:!!d.simulation,demo:d.demo||null};if(priority.delete(key))queue.unshift(job);else queue.push(job);log('Chat : '+name);publish();if($('auto').checked)next()}
+const donorTotals=new Map();function gift(d){if(Number(d.giftType)===1&&!d.repeatEnd)return;let n=clean(d.giftName||d.gift?.name||'Cadeau',80),key=clean(d.userId||d.uniqueId||d.nickname||'Visiteur',80),name=clean(d.uniqueId||d.nickname||'Visiteur',40);let coins=Number(d.diamondCount||d.gift?.diamondCount||0)*Math.max(1,Number(d.repeatCount)||1);if(Number.isFinite(coins)&&coins>0){let p=donorTotals.get(key)||{name,coins:0};p.coins+=coins;donorTotals.set(key,p);state.donors=[...donorTotals.values()].sort((a,b)=>b.coins-a.coins).slice(0,3)}let lower=n.toLowerCase(),effect='Merci pour le cadeau !';if(/galax/.test(lower)){appointGuard(key,name,d.profilePictureUrl||viewerAvatars.get(key)||'');effect='Nouveau douanier : @'+name}else if(/rose/.test(lower)){let i=queue.findIndex(x=>x.key===key);if(i>=0)queue.unshift(queue.splice(i,1)[0]);else priority.add(key);effect='Passage prioritaire'}else if(/heart|cœur|coeur/.test(lower)){friendly.add(key);effect='Accueil amical au prochain passage'}else if(/lion/.test(lower)){effect='Alerte générale !';state.effect=Date.now();$('stage').animate([{filter:'brightness(1)'},{filter:'sepia(1) saturate(4)'},{filter:'brightness(1)'}],{duration:900,iterations:3})}state.ticker=name+' • '+n+' : '+effect;log(state.ticker);publish()}
+function connect(){try{ws=new WebSocket('ws://127.0.0.1:21213/');ws.onopen=()=>{$('status').textContent='TikFinity : WebSocket connecté';log('Connexion établie')};ws.onmessage=e=>{try{let m=JSON.parse(e.data);if(m.event==='chat')enqueue(m.data||{});if(m.event==='gift')gift(m.data||{});if(m.event==='like'){receiveLikes(m.data||{})}}catch(err){log('Événement illisible')}};ws.onclose=()=>{$('status').textContent='TikFinity : déconnecté (nouvel essai automatique)';setTimeout(connect,3000)};ws.onerror=()=>ws.close()}catch(e){setTimeout(connect,3000)}}if(!overlay){connect();$('goal').onchange=()=>{state.goal=Math.max(1,Number($('goal').value)||10000);publish()};$('likeTest').onclick=()=>addLikes(100);$('test').onclick=()=>enqueue({uniqueId:$('name').value,nickname:$('name').value,comment:$('message').value,simulation:true});document.querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>gift({uniqueId:$('name').value,giftName:b.dataset.gift,diamondCount:({Rose:1,Heart:5,Galaxy:1000,Lion:29999})[b.dataset.gift]}));$('next').onclick=next;$('allow').onclick=()=>{if(current){state.score=null;state.profession='Visiteur';finish(true,'Dossier validé par le chef de poste. Bienvenue !')}};$('deny').onclick=()=>{if(current){state.score=null;state.profession='Non attribué';finish(false,'Dossier insuffisant. Il va falloir être plus convaincant.')}};$('clear').onclick=()=>{queue=[];publish()};$('reset').onclick=()=>{state.yes=state.no=0;publish()};$('auto').onchange=()=>{if($('auto').checked)next()};} 
+</script><script>
+// V5 — independent browser-source relay, likes, simulations and visitor history.
+let relayBusy=false,relayPending=null, lastRelayVersion=0,streamReading=false, commandKey='',commandBusy=false;
+function relayState(){if(overlay)return;relayPending=JSON.stringify({state});if(relayBusy)return;relayBusy=true;(async()=>{try{while(relayPending){let body=relayPending;relayPending=null;let r=await fetch('/stream-state',{method:'POST',headers:{'Content-Type':'application/json'},body});if(!r.ok)throw Error('relay');}}catch(e){}finally{relayBusy=false;if(relayPending)relayState()}})()}
+async function readStream(){if(streamReading)return;streamReading=true;try{let r=await fetch('/stream-state',{cache:'no-store'}),d=await r.json();if(d.state&&d.version!==lastRelayVersion){lastRelayVersion=d.version;state=d.state;render()}}catch{}finally{streamReading=false}}
+const MEMORY_KEY='huss-city-v5-visitors',MEM_TTL=90*86400000;
+let memory={},testMemory={},lastLiveLikes=null,danceQueue=0,danceTimer=null,simTimer=null;
+function pruneMemory(){if(!memory||typeof memory!=='object'||Array.isArray(memory))memory={};let cutoff=Date.now()-MEM_TTL;memory=Object.fromEntries(Object.entries(memory).filter(([k,v])=>v&&typeof v.name==='string'&&Number.isFinite(v.at)&&v.at>cutoff).sort((a,b)=>b[1].at-a[1].at).slice(0,2000));}
+function memoryKey(job){return 'u:'+String(job.key).toLowerCase()}
+function memoryFor(job){if(!job||!$('memoryEnabled').checked)return null;let m=(job.simulation?testMemory:memory)[memoryKey(job)];if(!m||m.at<Date.now()-MEM_TTL)return null;return {visits:m.visits,accepted:m.accepted,refused:m.refused,lastVerdict:m.lastVerdict,lastReason:m.lastReason,profession:m.profession};}
+function rememberVisit(job,accepted){if(!job||!$('memoryEnabled').checked)return;let book=job.simulation?testMemory:memory,k=memoryKey(job),old=memoryFor(job)||{visits:0,accepted:0,refused:0};book[k]={name:job.name,visits:old.visits+1,accepted:old.accepted+(accepted?1:0),refused:old.refused+(accepted?0:1),lastVerdict:accepted?'accepté':'refusé',lastReason:clean(job.comment,160),profession:accepted?state.profession:(old.profession||''),at:Date.now()};if(!job.simulation){pruneMemory();save(MEMORY_KEY,memory)}}
+function personalize(job,reply,accept){let m=memoryFor(job);if(!m)return reply;let intro=m.lastVerdict==='refusé'?(accept?'Ah, te revoilà ! Cette fois, ':'Encore toi ? '+(m.refused>1?m.refused+' refus déjà ! ':'')):'Tiens, un habitué ! ';if(/encore toi|te revoilà|de retour|habitué|rebonjour|content de te revoir/i.test(reply))return reply;return clean(intro+reply,220)}
+function renderMemory(){if(overlay)return;let currentMemory=memoryFor(current);$('memoryCount').textContent=Object.keys(memory).length+' visiteurs mémorisés';$('memoryCurrent').textContent=currentMemory?`Déjà ${currentMemory.visits} passage(s) : ${currentMemory.accepted} accepté(s), ${currentMemory.refused} refusé(s). Dernier : ${currentMemory.lastReason}`:current?'Première visite enregistrée.':'Aucun dossier en cours.';if($('memoryList').closest('[data-panel]').hidden)return;let search=$('memorySearch').value.toLowerCase(),list=$('memoryList');list.replaceChildren();let matches=Object.entries(memory).filter(([k,m])=>m.name.toLowerCase().includes(search)).sort((a,b)=>b[1].at-a[1].at).slice(0,50);if(!matches.length)list.textContent='Aucun résultat.';for(let [k,m] of matches){let row=document.createElement('div'),desc=document.createElement('div'),name=document.createElement('b'),detail=document.createElement('small'),del=document.createElement('button');row.className='queueitem';name.textContent='@'+m.name;detail.textContent=`${m.visits} passages · ${m.accepted} admis · ${m.refused} refusés · dernier : ${m.lastReason}`;desc.append(name,detail);del.textContent='Oublier';del.onclick=()=>{delete memory[k];save(MEMORY_KEY,memory);renderMemory()};row.append(desc,del);list.append(row)}}
+const DEMOS=[['Nico67','Je viens manger',10,'Un projet, pas un menu !','Ce sera le restaurant municipal.','Goûteur'],['Lina','Je veux ouvrir une boulangerie de nuit pour les travailleurs et livrer les invendus aux associations.',92,'Beau discours, mais dossier insuffisant.','Enfin un projet qui sert à quelque chose !','Boulangère'],['Yanis','Je viens travailler',15,'Travailler dans quoi ?','Très bien, au travail !','Ouvrier'],['Maya','Je souhaite ouvrir un garage qui répare gratuitement les ambulances de la ville.',86,'Il manque encore des garanties.','Les ambulances ont besoin de toi. Passe !','Mécanicienne'],['Nico67','Je viens ouvrir un snack avec des tarifs étudiants et des repas suspendus.',84,'Reviens avec un plan plus solide.','Ça, c’est un vrai projet !','Restaurateur'],['Sofiane','Je veux être maire',40,'Commence par trouver un programme !','Bienvenue, candidat !','Candidat'],['Emma','Je propose un service de navettes nocturnes pour ramener les habitants chez eux en sécurité.',96,'Pas assez convaincant pour ce seuil.','Une idée qui tient la route, ouvre la barrière !','Conductrice'],['Alex','Je veux vendre des vêtements dans la ville.',65,'Et ton projet, il se distingue comment ?','Allez, montre-nous ta boutique.','Commerçant'],['Yanis','Je veux créer un atelier gratuit pour apprendre aux habitants à réparer leurs vélos.',89,'Il faudra étoffer ton dossier.','Utile et concret, bienvenue !','Réparateur']];
+let prevDemo=-1;
+function randomPass(){if(queue.length>=5||$('manual').checked){$('simInfo').textContent='Simulation en attente : file pleine ou mode manuel.';return}let i;do{i=Math.floor(Math.random()*DEMOS.length)}while(i===prevDemo);prevDemo=i;let d=DEMOS[i];enqueue({uniqueId:'test_'+d[0],nickname:'test_'+d[0],comment:d[1],simulation:true,demo:d});if(!busy)next()}
+function demoResult(job){let d=job.demo;return {score:d[2],reply_no:d[3],reply_yes:d[4],profession:d[5],model:'simulation'}}
+function toggleSimulation(){if(simTimer){clearInterval(simTimer);simTimer=null;$('randomLoop').textContent='▶ Simulation continue';$('simInfo').textContent='Simulation arrêtée.';return}$('randomLoop').textContent='■ Arrêter la simulation';$('simInfo').textContent='Simulation active (visiteurs fictifs).';randomPass();simTimer=setInterval(()=>{if(!busy){if(queue.length===0)randomPass();else if(queue[0].simulation)next()}},700)}
+const DANCE_MS=6500;
+function danceActive(){return !!state.danceUntil&&Date.now()<state.danceUntil}
+function startDance(){if(danceActive()){danceQueue++;return}state.danceUntil=Date.now()+DANCE_MS;state.danceCount=(state.danceCount||0)+1;log('Danse du douanier !');publish();clearTimeout(danceTimer);danceTimer=setTimeout(()=>{state.danceUntil=0;if(danceQueue>0){danceQueue--;startDance()}else publish()},DANCE_MS+50)}
+function addLikes(n){n=Math.max(0,Math.floor(Number(n)||0));if(!n||!Number.isFinite(n))return;let before=Math.floor(state.likes/10000);state.likes+=n;let count=Math.floor(state.likes/10000)-before;if(count>0){danceQueue+=count-1;startDance()}publish()}
+function receiveLikes(d){let total=d.totalLikeCount==null?NaN:Number(d.totalLikeCount);if(Number.isFinite(total)&&total>=0){let delta=lastLiveLikes===null?total:Math.max(0,total-lastLiveLikes);lastLiveLikes=Math.max(lastLiveLikes??0,total);addLikes(delta)}else{let delta=Math.max(0,Number(d.likeCount)||0);if(lastLiveLikes!==null)lastLiveLikes+=delta;addLikes(delta)}}
+function drawDance(t){if(!danceActive())return;let age=(DANCE_MS-(state.danceUntil-Date.now()))/1000;let [cx,cy]=proj(4.0,3.8,7.3);cy-=SHIFT;ctx.save();for(let i=0;i<32;i++){let x=cx+Math.sin(i*2.39+age*.9)*(30+i*3.1),y=cy-65+((age*95+i*19)%180),size=4+i%4;ctx.fillStyle=['#ffd65a','#fb5580','#62e7bc','#77b6ff'][i%4];ctx.save();ctx.translate(x,y);ctx.rotate(age*3+i);ctx.fillRect(-size/2,-size/2,size,size*1.6);ctx.restore()}ctx.restore()}
+function renderV5(){if(danceActive())$('ticker').textContent='🎉 LE DOUANIER DANSE !';if(overlay)return;$('danceInfo').textContent=`Prochaine danse à ${((Math.floor(state.likes/10000)+1)*10000).toLocaleString('fr-FR')} likes · ${state.danceCount||0} danse(s)`;renderMemory()}
+const COMMANDS={dance:'Faire danser le douanier',alert:'Alerte générale',random:'Passage aléatoire (test)',next:'Passage suivant',accept:'Accepter le dossier (manuel)',refuse:'Refuser le dossier (manuel)',likes10000:'Ajouter 10 000 likes (test)'};
+async function copyText(s){try{await navigator.clipboard.writeText(s);$('commandInfo').textContent='Lien copié.'}catch{let e=document.createElement('textarea');e.value=s;document.body.append(e);e.select();document.execCommand('copy');e.remove();$('commandInfo').textContent='Lien copié (si autorisé).'}}
+async function loadCommands(){try{let r=await fetch('/command-config'),d=await r.json();commandKey=d.key;let list=$('commandList');list.replaceChildren();for(let [id,label] of Object.entries(COMMANDS)){let box=document.createElement('div'),title=document.createElement('b'),input=document.createElement('input'),b=document.createElement('button');box.className='currentcard';title.textContent=label;input.readOnly=true;input.value=`${location.origin}/command?action=${id}&key=${commandKey}`;b.textContent='Copier la commande';b.onclick=()=>copyText(input.value);box.append(title,input,b);list.append(box)}}catch{$('commandInfo').textContent='Serveur local indisponible.'}}
+function runCommand(action){switch(action){case 'dance':startDance();break;case 'alert':state.effect=Date.now();state.ticker='ALERTE GÉNÉRALE !';publish();break;case 'random':randomPass();break;case 'next':next();break;case 'accept':$('allow').click();break;case 'refuse':$('deny').click();break;case 'likes10000':addLikes(10000);break;}}
+async function readCommands(){if(commandBusy||!commandKey)return;commandBusy=true;try{let r=await fetch('/commands?key='+encodeURIComponent(commandKey),{cache:'no-store'});let d=await r.json();for(let c of d.commands||[])runCommand(c)}catch{}finally{commandBusy=false}}
+function initV5(){if(overlay){readStream();setInterval(readStream,180);return}memory=getSaved(MEMORY_KEY)||{};pruneMemory();save(MEMORY_KEY,memory);$('randomOne').onclick=randomPass;$('randomLoop').onclick=toggleSimulation;$('like10k').onclick=()=>addLikes(10000);$('danceTest').onclick=startDance;$('resetLikes').onclick=()=>{state.likes=0;state.danceCount=0;state.danceUntil=0;danceQueue=0;clearTimeout(danceTimer);lastLiveLikes=null;publish()};$('memorySearch').oninput=renderMemory;document.querySelector('[data-tab="memory"]').addEventListener('click',()=>renderMemory());$('clearMemory').onclick=()=>{if(confirm('Effacer la mémoire de tous les visiteurs ?')){memory={};testMemory={};save(MEMORY_KEY,memory);renderMemory()}};$('copyOverlay').onclick=()=>copyText($('overlayUrl').value);$('overlayUrl').value=location.origin+'/overlay.html#tiktok.studio';$('openStream').onclick=()=>window.open(location.origin+'/overlay.html','HussCityStream','popup,width=450,height=800');fetch('/health',{cache:'no-store'}).then(r=>r.json()).then(d=>{$('serverInfo').textContent=d.version==='5.2'?'Serveur V5.2 connecté.':'Mauvaise version du serveur. Ferme les anciennes fenêtres CMD.'}).catch(()=>{$('serverInfo').textContent='Serveur inaccessible. Relance LANCER.bat.'});loadCommands();setInterval(readCommands,300);setInterval(relayState,2500);renderV5();relayState()}
+
+</script><script>
+// V4 administration: a single controller publishes layout and guard state to the overlay.
+const DEFAULT_LAYOUT={live:[10,2,80,4],passport:[5,7.5,90,22.5],likes:[8,31,84,3.8],lineup:[5,36,37,3.5],guardname:[55,36,41,6],trophy:[57,61.5,39,5.9],reply:[5,68,90,8],gift:[8,77.2,84,3.5],stats:[5,82,90,4.3],cta:[7,87.3,86,4.5],donors:[55,92.5,41,7]};
+const HUD_NAMES={live:'Bannière du live',passport:'Laissez-passer',likes:'Objectif likes',lineup:'File d’attente',guardname:'Douanier actuel',trophy:'Trophée du meilleur',reply:'Réponse du douanier',gift:'Bandeau cadeaux',stats:'Compteurs',cta:'Invitation à commenter',donors:'Top donateurs'};
+const TEXT_DEFAULT={live:'● EN DIRECT · LA DOUANE DE HUSS CITY',cta:'ÉCRIS TA RAISON DANS LE CHAT ↓'};
+const MIN_SIZE={live:[40,3],passport:[70,19],likes:[45,3],lineup:[20,3],guardname:[30,5],trophy:[32,5],reply:[45,7],gift:[45,3],stats:[65,3.5],cta:[45,3.5],donors:[32,6.5]};
+const viewerAvatars=new Map();
+const HUD_KEY='huss-city-v4-layout', SETTINGS_KEY='huss-city-v4-settings', RECORD_KEY='huss-city-v4-record';
+const defaultLayout=()=>Object.fromEntries(Object.entries(DEFAULT_LAYOUT).map(([k,[x,y,w,h]])=>[k,{x,y,w,h,visible:true,text:TEXT_DEFAULT[k]||''}]));
+function getSaved(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+const hudEls={}; for(const k of Object.keys(DEFAULT_LAYOUT)){const e=document.querySelector('.hud>.'+k);e.dataset.hud=k;hudEls[k]=e;}
+function validLayout(layout,key,r){const min=MIN_SIZE[key];if(!r||![r.x,r.y,r.w,r.h].every(Number.isFinite)||r.w<min[0]||r.h<min[1]||r.x<0||r.y<0||r.x+r.w>100.0001||r.y+r.h>100.0001)return 'Dimensions invalides ou hors cadre (minimum '+min[0]+' × '+min[1]+' %).';if(!r.visible)return '';for(const [k,b] of Object.entries(layout)){if(k===key||!b.visible)continue;if(r.x<b.x+b.w+.25&&r.x+r.w+.25>b.x&&r.y<b.y+b.h+.25&&r.y+r.h+.25>b.y)return 'Chevauchement avec « '+HUD_NAMES[k]+' ». Déplace ou masque ce bloc.'}return ''}
+function loadLayout(){let l=defaultLayout(),saved=getSaved(HUD_KEY);if(!saved)return l;let candidate=defaultLayout();for(const k of Object.keys(candidate))if(saved[k])Object.assign(candidate[k],saved[k]);return Object.keys(candidate).every(k=>!validLayout(candidate,k,candidate[k]))?candidate:l}
+function renderLayout(){let l=state.layout||defaultLayout();for(const [k,e] of Object.entries(hudEls)){let r=l[k];if(!r)continue;e.hidden=!r.visible;for(const p of ['x','y','w','h'])e.style.setProperty('--'+p,r[p]+'%');if(k in TEXT_DEFAULT&&e.textContent!==r.text)e.textContent=r.text||TEXT_DEFAULT[k];}}
+function dur(ms){let n=Math.max(0,Math.floor(ms/1000));return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function safeAvatar(v){return typeof v==='string'&&/^https:\/\//i.test(v)?v:''}
+function portrait(id,url,empty){let e=$(id);if(e.dataset.url===url&&e.childNodes.length)return;e.dataset.url=url;e.replaceChildren();if(url){let i=new Image();i.alt='';i.src=url;i.onerror=()=>{if(e.dataset.url===url)e.textContent=empty};e.append(i)}else e.textContent=empty}
+function currentMs(){return state.guard?.since?Math.max(0,Date.now()-state.guard.since):0}
+function renderGuards(){let g=state.guard,r=state.record; $('guardwho').textContent=g?'@'+g.name:'Chef de poste';$('guardtime').textContent=g?dur(currentMs()):'Poste libre';$('recordwho').textContent=r?'@'+r.name:'Aucun record';$('recordtime').textContent=dur(r?.ms||0);portrait('guardpic',g?.avatar||'','👮');portrait('recordpic',r?.avatar||'','🏆');$('adminGuard').textContent=$('guardwho').textContent;$('adminGuardTime').textContent=$('guardtime').textContent;$('adminRecord').textContent=$('recordwho').textContent;$('adminRecordTime').textContent=$('recordtime').textContent;}
+function checkRecord(){let g=state.guard;if(!g)return false;let ms=currentMs();if(ms>(state.record?.ms||0)){state.record={key:g.key,name:g.name,avatar:g.avatar,ms};save(RECORD_KEY,state.record);return true}return false}
+function appointGuard(key,name,avatar){if(state.guard?.key===key){if(safeAvatar(avatar))state.guard.avatar=safeAvatar(avatar);return}checkRecord();state.guard={key,name,avatar:safeAvatar(avatar),since:Date.now()};log('@'+name+' devient douanier');}
+function renderExtras(){renderLayout();renderGuards();if(overlay)return;$('adminYes').textContent=state.yes;$('adminNo').textContent=state.no;$('adminRate').textContent=state.yes+state.no?Math.round(state.yes/(state.yes+state.no)*100)+' %':'—';$('adminCurrent').textContent=current?'@'+current.name:(state.mode==='idle'?'Aucun dossier':'@'+state.who+' · '+state.verdict);$('adminReason').textContent=state.comment;$('adminScore').textContent=state.score==null?'Pas de note IA':state.score+' / 100 · seuil '+(state.thresholdUsed??$('threshold').value);$('next').disabled=busy||!queue.length;$('allow').disabled=$('deny').disabled=!current;let a=$('adminQueue');a.replaceChildren();if(!queue.length)a.textContent='Aucun visiteur en attente.';for(const job of queue){let row=document.createElement('div'),desc=document.createElement('div'),name=document.createElement('b'),msg=document.createElement('small'),del=document.createElement('button');row.className='queueitem';name.textContent='@'+job.name;msg.textContent=job.comment;desc.append(name,msg);del.textContent='Retirer';del.onclick=()=>{queue=queue.filter(q=>q.id!==job.id);publish()};row.append(desc,del);a.append(row)}}
+// Only visible rectangles are reserved; canvas labels avoid them as well.
+function hudObstacles(){return Object.values(state.layout||defaultLayout()).filter(r=>r.visible).map(r=>({x:r.x*W/100,y:r.y*H/100,w:r.w*W/100,h:r.h*H/100}))}
+function labelPosition(x,y,w,h,used){let obst=hudObstacles().concat(used);x=Math.max(w/2+5,Math.min(W-w/2-5,x));for(let d of [0,-32,32,-64,64,-96,96,-128,128,-160,160]){let yy=y+d;if(yy-h/2<0||yy+h/2>H)continue;let r={x:x-w/2,y:yy-h/2,w,h};if(!obst.some(b=>r.x<b.x+b.w+4&&r.x+r.w+4>b.x&&r.y<b.y+b.h+4&&r.y+r.h+4>b.y)){used.push(r);return [x,yy]}}return null}
+if(!overlay){
+ state.layout=loadLayout();state.showLabels=true;state.guard=null;state.record=getSaved(RECORD_KEY)||getSaved('huss-city-v3-record')||null;
+ if(state.record)save(RECORD_KEY,state.record);try{localStorage.removeItem('huss-city-v3-record')}catch{};
+ if(state.record&&(!Number.isFinite(state.record.ms)||!state.record.name))state.record=null;
+ const settings=getSaved(SETTINGS_KEY)||{};const settingIds=['model','threshold','voiceRate','voice','ai','auto','manual','goal','refuse','showLabels','memoryEnabled','simAI'];
+ for(const id of settingIds){const el=$(id);if(settings[id]!=null){if(el.type==='checkbox')el.checked=!!settings[id];else el.value=settings[id]}}
+ state.goal=Math.max(1,Number($('goal').value)||10000);state.showLabels=$('showLabels').checked;
+ function saveSettings(){let v={};for(const id of settingIds){let e=$(id);v[id]=e.type==='checkbox'?e.checked:e.value}save(SETTINGS_KEY,v);$('thresholdLabel').textContent=$('threshold').value+' / 100';state.showLabels=$('showLabels').checked;}
+ for(const id of settingIds)$(id).addEventListener('change',()=>{saveSettings();publish()});saveSettings();$('threshold').oninput=()=>{$('thresholdLabel').textContent=$('threshold').value+' / 100'};
+ for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{for(const t of document.querySelectorAll('#tabs button'))t.classList.toggle('active',t===b);for(const p of document.querySelectorAll('[data-panel]'))p.hidden=p.dataset.panel!==b.dataset.tab;if(b.dataset.tab!=='layout'){$('editHUD').checked=false;document.querySelector('.hud').classList.remove('editing')}};
+ for(const [k,n] of Object.entries(HUD_NAMES))$('hudSelect').add(new Option(n,k));
+ function syncEditor(){let k=$('hudSelect').value,r=state.layout[k];$('hudVisible').checked=r.visible;for(const [p,id] of Object.entries({x:'hudX',y:'hudY',w:'hudW',h:'hudH'}))$(id).value=r[p];$('hudTextWrap').hidden=!(k in TEXT_DEFAULT);$('hudSaveText').hidden=!(k in TEXT_DEFAULT);$('hudText').value=r.text||'';for(const [name,e] of Object.entries(hudEls))e.classList.toggle('selected',name===k);}
+ function applyLayout(k,r){let err=validLayout(state.layout,k,r);$('hudMsg').textContent=err||'Disposition enregistrée.';if(err){syncEditor();return false}state.layout[k]=r;save(HUD_KEY,state.layout);publish();syncEditor();return true}
+ $('hudSelect').onchange=syncEditor;$('hudVisible').onchange=()=>{let k=$('hudSelect').value;applyLayout(k,{...state.layout[k],visible:$('hudVisible').checked})};$('hudApply').onclick=()=>{let k=$('hudSelect').value;applyLayout(k,{...state.layout[k],x:Number($('hudX').value),y:Number($('hudY').value),w:Number($('hudW').value),h:Number($('hudH').value)})};$('hudSaveText').onclick=()=>{let k=$('hudSelect').value;if(k in TEXT_DEFAULT)applyLayout(k,{...state.layout[k],text:$('hudText').value.trim()||TEXT_DEFAULT[k]})};$('hudReset').onclick=()=>{state.layout=defaultLayout();save(HUD_KEY,state.layout);publish();syncEditor();$('hudMsg').textContent='Disposition d’origine rétablie.'};$('editHUD').onchange=()=>document.querySelector('.hud').classList.toggle('editing',$('editHUD').checked);syncEditor();
+ for(const [k,e] of Object.entries(hudEls)){e.addEventListener('pointerdown',ev=>{if(!$('editHUD').checked||ev.button!==0)return;ev.preventDefault();$('hudSelect').value=k;syncEditor();let box=$('stage').getBoundingClientRect(),initial={...state.layout[k]},sx=ev.clientX,sy=ev.clientY,candidate=initial;e.setPointerCapture(ev.pointerId);function move(v){candidate={...initial,x:Math.round((initial.x+(v.clientX-sx)*100/box.width)*2)/2,y:Math.round((initial.y+(v.clientY-sy)*100/box.height)*2)/2};let err=validLayout(state.layout,k,candidate);e.classList.toggle('invalid',!!err);e.style.setProperty('--x',candidate.x+'%');e.style.setProperty('--y',candidate.y+'%');}function end(v){e.removeEventListener('pointermove',move);e.removeEventListener('pointerup',end);e.removeEventListener('pointercancel',cancel);e.classList.remove('invalid');applyLayout(k,candidate);renderLayout()}function cancel(){e.removeEventListener('pointermove',move);e.removeEventListener('pointerup',end);e.removeEventListener('pointercancel',cancel);e.classList.remove('invalid');renderLayout()}e.addEventListener('pointermove',move);e.addEventListener('pointerup',end);e.addEventListener('pointercancel',cancel)});}
+ $('releaseGuard').onclick=()=>{checkRecord();state.guard=null;publish()};$('resetRecord').onclick=()=>{if(!confirm('Effacer le record et recommencer le chrono du douanier actuel ?'))return;state.record=null;save(RECORD_KEY,null);if(state.guard)state.guard.since=Date.now();publish()};$('clearLog').onclick=()=>{$('log').textContent=''};
+ $('checkModels').onclick=async()=>{try{let r=await fetch('/models'),d=await r.json();if(d.error)throw Error(d.error);$('modelInfo').textContent=d.models.length?'Modèles installés : '+d.models.join(', '):'Aucun modèle installé.';for(const m of d.models)if(![...$('modelList').options].some(o=>o.value===m))$('modelList').append(new Option(m,m))}catch(e){$('modelInfo').textContent='Impossible de joindre Ollama. Vérifie qu’il est lancé.'}};
+ // A record is saved while the current person holds the post; elapsed offline time never counts.
+ setInterval(()=>{if(state.guard){let changed=checkRecord();renderGuards();if(changed){channel.postMessage({state});relayState();}}},1000);window.addEventListener('pagehide',checkRecord);publish();
+}else{render();setInterval(renderGuards,1000)}
+
+</script><script>
+// GitHub Pages display only. No local connections, no writer credentials.
+function initPublicStream(){
+ const info=$('publicStatus');const idle=JSON.parse(JSON.stringify(state));let lastSeen=0,live=false;
+ function waiting(msg){info.textContent=msg;info.hidden=false;if(live){state=JSON.parse(JSON.stringify(idle));cars.clear();render();live=false}}
+ const q=new URLSearchParams(location.search||location.hash.slice(1));const db=(q.get('db')||'').replace(/\/$/,'');const room=q.get('room')||'';
+ if(!/^https:\/\/[a-z0-9][a-z0-9-]*\.(?:firebaseio\.com|(?:[a-z0-9-]+\.)?firebasedatabase\.app)$/.test(db)||!/^[a-zA-Z0-9_-]{24,64}$/.test(room)){
+  waiting('En attente de configuration — copie le lien HTTPS complet depuis le centre de contrôle.');return;
+ }
+ function receive(value){try{
+  if(value===null){waiting('Diffusion en attente…');lastSeen=0;return}
+  if(typeof value!=='string')throw Error('format');const data=JSON.parse(value),s=data.state;
+  if(!s||typeof s.who!=='string'||!Array.isArray(s.waiting)||!Array.isArray(s.donors)||!Number.isFinite(s.likes)||!Number.isFinite(s.goal)||!Number.isFinite(data.sentAt))throw Error('format');
+  if(Date.now()-data.sentAt>20000){waiting('Centre de contrôle hors ligne — en attente de reprise.');return}
+  // Render the state from the writer, filling any absent optional properties.
+  state={...idle,...s};render();lastSeen=Date.now();live=true;info.hidden=true;
+ }catch(e){waiting('Données du stream invalides — en attente de reprise.')}}
+ const url=db+'/husscity/'+room+'.json';
+ // The relay writes one JSON string at the root, so Firebase sends root PUT events.
+ if(typeof EventSource==='function'){
+  const es=new EventSource(url);es.addEventListener('put',ev=>{try{let v=JSON.parse(ev.data);if(v.path==='/')receive(v.data)}catch{}});es.addEventListener('cancel',()=>waiting('Accès Firebase refusé — vérifie les règles.'));es.onerror=()=>{if(!live)waiting('Connexion Firebase en attente…')};
+ }else{let busy=false;async function poll(){if(busy)return;busy=true;try{let r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error();receive(await r.json())}catch{if(!live)waiting('Connexion Firebase en attente…')}finally{busy=false}}poll();setInterval(poll,700)}
+ setInterval(()=>{if(live&&Date.now()-lastSeen>20000)waiting('Centre de contrôle hors ligne — en attente de reprise.')},1000);
+}
+
+</script><script>try{initPublicStream();window.hussReady=true;}catch(e){console.error(e);if(!overlay){$("status").textContent="Erreur d’initialisation : "+e.message;}}</script></html>
